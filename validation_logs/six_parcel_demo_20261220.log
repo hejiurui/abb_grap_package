@@ -1,0 +1,263 @@
+[INFO] [launch]: All log files can be found below /home/lian/.ros/log/2026-12-20-22-42-12-557798-DESKTOP-0FR5C6D-73102
+[INFO] [launch]: Default logging verbosity is set to INFO
+WARNING:root:[33;21mCannot infer URDF from `/home/lian/abbsort_ws/install/abb_irb1200_7_70_moveit_config/share/abb_irb1200_7_70_moveit_config`. -- using config/abb_irb1200_7_70.urdf[0m
+WARNING:root:[33;21mCannot infer SRDF from `/home/lian/abbsort_ws/install/abb_irb1200_7_70_moveit_config/share/abb_irb1200_7_70_moveit_config`. -- using config/abb_irb1200_7_70.srdf[0m
+[INFO] [weight_node-1]: process started with pid [73112]
+[INFO] [weight_node-2]: process started with pid [73114]
+[INFO] [weight_node-3]: process started with pid [73116]
+[INFO] [weight_node-4]: process started with pid [73118]
+[INFO] [weight_node-5]: process started with pid [73121]
+[INFO] [weight_node-6]: process started with pid [73127]
+[INFO] [sorting_fsm-7]: process started with pid [73135]
+[weight_node-4] [INFO] [1797777732.867421540] [weight_hb_heavy]: weight_node started: id=parcel_hb_heavy frame=parcel_hb_heavy region=河北 mass=5.000 kg
+[weight_node-3] [INFO] [1797777732.872146081] [weight_hb_light]: weight_node started: id=parcel_hb_light frame=parcel_hb_light region=河北 mass=1.000 kg
+[weight_node-1] [INFO] [1797777732.891138281] [weight_sd_light]: weight_node started: id=parcel_sd_light frame=parcel_sd_light region=山东 mass=1.000 kg
+[weight_node-2] [INFO] [1797777732.895497310] [weight_sd_heavy]: weight_node started: id=parcel_sd_heavy frame=parcel_sd_heavy region=山东 mass=5.000 kg
+[weight_node-5] [INFO] [1797777732.910042997] [weight_hn_light]: weight_node started: id=parcel_hn_light frame=parcel_hn_light region=河南 mass=1.000 kg
+[weight_node-6] [INFO] [1797777732.915249640] [weight_hn_heavy]: weight_node started: id=parcel_hn_heavy frame=parcel_hn_heavy region=河南 mass=5.000 kg
+[sorting_fsm-7] [INFO] [1797777733.039337109] [sorting_fsm]: sorting_fsm ready. Call /sorting/start to begin.
+[weight_node-1] [INFO] [1797777733.058403533] [weight_sd_light]: [山东] parcel=parcel_sd_light link=parcel_sd_light z=0.630 mass=1.000 kg -> 轻物
+[sorting_fsm-7] [INFO] [1797777733.085061624] [moveit_rdf_loader.rdf_loader]: Loaded robot model in 0.044519 seconds
+[sorting_fsm-7] [INFO] [1797777733.085172180] [moveit_robot_model.robot_model]: Loading robot model 'abbsort_abb1200_7_70'...
+[sorting_fsm-7] [WARN] [1797777733.105306473] [moveit_robot_model.robot_model]: Link gripper_base_link has visual geometry but no collision geometry. Collision geometry will be left empty. Fix your URDF file by explicitly specifying collision geometry.
+[sorting_fsm-7] [WARN] [1797777733.105365097] [moveit_robot_model.robot_model]: Link gripper_left_finger has visual geometry but no collision geometry. Collision geometry will be left empty. Fix your URDF file by explicitly specifying collision geometry.
+[sorting_fsm-7] [WARN] [1797777733.105373462] [moveit_robot_model.robot_model]: Link gripper_right_finger has visual geometry but no collision geometry. Collision geometry will be left empty. Fix your URDF file by explicitly specifying collision geometry.
+[sorting_fsm-7] [INFO] [1797777734.832794833] [move_group_interface]: Ready to take commands for planning group manipulator.
+[sorting_fsm-7] [INFO] [1797777741.526725181] [sorting_fsm]: Start received. Beginning 6-parcel sorting cycle.
+[sorting_fsm-7] [INFO] [1797777741.526926623] [sorting_fsm]: [STATE] INIT
+[sorting_fsm-7] [INFO] [1797777741.528512989] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-7] [INFO] [1797777743.473926715] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-7] [INFO] [1797777743.974201536] [sorting_fsm]: 夹爪 OPEN
+[sorting_fsm-7] [INFO] [1797777743.974328251] [sorting_fsm]: ===== Parcel 1/6: parcel_sd_light (山东) =====
+[sorting_fsm-7] [INFO] [1797777743.974361165] [sorting_fsm]: [STATE] CONVEYING
+[sorting_fsm-7] [INFO] [1797777743.974442386] [sorting_fsm]: 主传送带: parcel_sd_light 已到达取件点 (x=-0.002, y=0.480, z=0.630)
+[sorting_fsm-7] [INFO] [1797777743.974468908] [sorting_fsm]: [STATE] WEIGHING
+[sorting_fsm-7] [INFO] [1797777743.974477071] [sorting_fsm]: 模拟称重: parcel=parcel_sd_light mass=1.00 kg -> 轻物
+[sorting_fsm-7] [INFO] [1797777743.974483454] [sorting_fsm]: 称重结果: parcel=parcel_sd_light region=山东 class=轻物 mass=1.00 kg -> 目标通道 x=0.025 m
+[sorting_fsm-7] [INFO] [1797777743.974489585] [sorting_fsm]: [STATE] PICK_APPROACH
+[sorting_fsm-7] [INFO] [1797777743.975456645] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-7] [INFO] [1797777747.366135492] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-7] [INFO] [1797777747.366998248] [sorting_fsm]: OK: pick_approach (attempt 1)
+[sorting_fsm-7] [INFO] [1797777747.367101236] [sorting_fsm]: [STATE] PICKING
+[sorting_fsm-7] [INFO] [1797777747.367780898] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-7] [INFO] [1797777748.736094980] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-7] [INFO] [1797777748.736596013] [sorting_fsm]: OK: pick (attempt 1)
+[sorting_fsm-7] [INFO] [1797777749.636903317] [sorting_fsm]: 夹爪 CLOSED
+[sorting_fsm-7] [INFO] [1797777749.637035518] [sorting_fsm]: 夹爪闭合，夹取保持 ATTACH -> parcel_sd_light
+[sorting_fsm-7] [INFO] [1797777749.937337677] [sorting_fsm]: [STATE] LIFTING
+[sorting_fsm-7] [INFO] [1797777749.938181594] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-7] [INFO] [1797777751.255047249] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-7] [INFO] [1797777751.255586075] [sorting_fsm]: OK: lift (attempt 1)
+[sorting_fsm-7] [INFO] [1797777752.055819130] [sorting_fsm]: [STATE] TRANSFER
+[sorting_fsm-7] [INFO] [1797777752.057019278] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-7] [INFO] [1797777754.244910848] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-7] [INFO] [1797777754.245682289] [sorting_fsm]: OK: transfer (attempt 1)
+[sorting_fsm-7] [INFO] [1797777754.245753072] [sorting_fsm]: [STATE] RELEASING
+[sorting_fsm-7] [INFO] [1797777754.246489768] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-7] [INFO] [1797777755.042526281] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-7] [INFO] [1797777755.042546714] [sorting_fsm]: OK: drop (attempt 1)
+[sorting_fsm-7] [INFO] [1797777755.743108968] [sorting_fsm]: 夹爪 OPEN
+[sorting_fsm-7] [INFO] [1797777756.043370518] [sorting_fsm]: 释放 DETACH -> parcel_sd_light
+[sorting_fsm-7] [INFO] [1797777756.345481869] [move_group_interface]: Plan and Execute request accepted
+[weight_node-2] [INFO] [1797777756.684743777] [weight_sd_heavy]: [山东] parcel=parcel_sd_heavy link=parcel_sd_heavy z=0.630 mass=5.000 kg -> 重物
+[sorting_fsm-7] [INFO] [1797777757.155730879] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-7] [INFO] [1797777757.156405415] [sorting_fsm]: OK: lift_out (attempt 1)
+[sorting_fsm-7] [INFO] [1797777757.156470070] [sorting_fsm]: [STATE] RESET
+[sorting_fsm-7] [INFO] [1797777757.157236891] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-7] [INFO] [1797777760.571513418] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-7] [INFO] [1797777760.572765104] [sorting_fsm]: ===== Parcel 2/6: parcel_sd_heavy (山东) =====
+[sorting_fsm-7] [INFO] [1797777760.572958446] [sorting_fsm]: [STATE] CONVEYING
+[sorting_fsm-7] [INFO] [1797777760.572985873] [sorting_fsm]: 主传送带: parcel_sd_heavy 已到达取件点 (x=-0.002, y=0.480, z=0.630)
+[sorting_fsm-7] [INFO] [1797777760.573016806] [sorting_fsm]: [STATE] WEIGHING
+[sorting_fsm-7] [INFO] [1797777760.573038315] [sorting_fsm]: 模拟称重: parcel=parcel_sd_heavy mass=5.00 kg -> 重物
+[sorting_fsm-7] [INFO] [1797777760.573057229] [sorting_fsm]: 称重结果: parcel=parcel_sd_heavy region=山东 class=重物 mass=5.00 kg -> 目标通道 x=0.195 m
+[sorting_fsm-7] [INFO] [1797777760.573079831] [sorting_fsm]: [STATE] PICK_APPROACH
+[sorting_fsm-7] [INFO] [1797777760.574820252] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-7] [INFO] [1797777764.701117587] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-7] [INFO] [1797777764.701999318] [sorting_fsm]: OK: pick_approach (attempt 1)
+[sorting_fsm-7] [INFO] [1797777764.702109029] [sorting_fsm]: [STATE] PICKING
+[sorting_fsm-7] [INFO] [1797777764.703595223] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-7] [INFO] [1797777766.148033792] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-7] [INFO] [1797777766.148875444] [sorting_fsm]: OK: pick (attempt 1)
+[sorting_fsm-7] [INFO] [1797777767.049176050] [sorting_fsm]: 夹爪 CLOSED
+[sorting_fsm-7] [INFO] [1797777767.049389047] [sorting_fsm]: 夹爪闭合，夹取保持 ATTACH -> parcel_sd_heavy
+[sorting_fsm-7] [INFO] [1797777767.349647396] [sorting_fsm]: [STATE] LIFTING
+[sorting_fsm-7] [INFO] [1797777767.350746224] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-7] [INFO] [1797777769.014903097] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-7] [INFO] [1797777769.015722970] [sorting_fsm]: OK: lift (attempt 1)
+[sorting_fsm-7] [INFO] [1797777769.815932758] [sorting_fsm]: [STATE] TRANSFER
+[sorting_fsm-7] [INFO] [1797777769.816797112] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-7] [INFO] [1797777771.621896568] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-7] [INFO] [1797777771.622423322] [sorting_fsm]: OK: transfer (attempt 1)
+[sorting_fsm-7] [INFO] [1797777771.622494267] [sorting_fsm]: [STATE] RELEASING
+[sorting_fsm-7] [INFO] [1797777771.623624160] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-7] [INFO] [1797777772.662990001] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-7] [INFO] [1797777772.663402670] [sorting_fsm]: OK: drop (attempt 1)
+[sorting_fsm-7] [INFO] [1797777772.235026433] [sorting_fsm]: 夹爪 OPEN
+[sorting_fsm-7] [INFO] [1797777772.535404445] [sorting_fsm]: 释放 DETACH -> parcel_sd_heavy
+[sorting_fsm-7] [INFO] [1797777772.836801679] [move_group_interface]: Plan and Execute request accepted
+[weight_node-3] [INFO] [1797777773.327616774] [weight_hb_light]: [河北] parcel=parcel_hb_light link=parcel_hb_light z=0.630 mass=1.000 kg -> 轻物
+[sorting_fsm-7] [INFO] [1797777774.073651639] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-7] [INFO] [1797777774.074353993] [sorting_fsm]: OK: lift_out (attempt 1)
+[sorting_fsm-7] [INFO] [1797777774.074471483] [sorting_fsm]: [STATE] RESET
+[sorting_fsm-7] [INFO] [1797777774.075514795] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-7] [INFO] [1797777778.211914389] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-7] [INFO] [1797777778.212345479] [sorting_fsm]: ===== Parcel 3/6: parcel_hb_light (河北) =====
+[sorting_fsm-7] [INFO] [1797777778.212403567] [sorting_fsm]: [STATE] CONVEYING
+[sorting_fsm-7] [INFO] [1797777778.212421990] [sorting_fsm]: 主传送带: parcel_hb_light 已到达取件点 (x=-0.002, y=0.480, z=0.630)
+[sorting_fsm-7] [INFO] [1797777778.212446532] [sorting_fsm]: [STATE] WEIGHING
+[sorting_fsm-7] [INFO] [1797777778.212463066] [sorting_fsm]: 模拟称重: parcel=parcel_hb_light mass=1.00 kg -> 轻物
+[sorting_fsm-7] [INFO] [1797777778.212478799] [sorting_fsm]: 称重结果: parcel=parcel_hb_light region=河北 class=轻物 mass=1.00 kg -> 目标通道 x=0.365 m
+[sorting_fsm-7] [INFO] [1797777778.212495059] [sorting_fsm]: [STATE] PICK_APPROACH
+[sorting_fsm-7] [INFO] [1797777778.213986285] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-7] [INFO] [1797777784.510619907] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-7] [INFO] [1797777784.510739301] [sorting_fsm]: OK: pick_approach (attempt 1)
+[sorting_fsm-7] [INFO] [1797777784.510778088] [sorting_fsm]: [STATE] PICKING
+[sorting_fsm-7] [INFO] [1797777784.511262191] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-7] [INFO] [1797777785.969626662] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-7] [INFO] [1797777785.969982255] [sorting_fsm]: OK: pick (attempt 1)
+[sorting_fsm-7] [INFO] [1797777786.870326600] [sorting_fsm]: 夹爪 CLOSED
+[sorting_fsm-7] [INFO] [1797777786.870463219] [sorting_fsm]: 夹爪闭合，夹取保持 ATTACH -> parcel_hb_light
+[sorting_fsm-7] [INFO] [1797777787.170655486] [sorting_fsm]: [STATE] LIFTING
+[sorting_fsm-7] [INFO] [1797777787.171558021] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-7] [INFO] [1797777788.596481917] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-7] [INFO] [1797777788.596803240] [sorting_fsm]: OK: lift (attempt 1)
+[sorting_fsm-7] [INFO] [1797777789.397218745] [sorting_fsm]: [STATE] TRANSFER
+[sorting_fsm-7] [INFO] [1797777789.398304278] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-7] [INFO] [1797777791.510934496] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-7] [INFO] [1797777791.510969272] [sorting_fsm]: OK: transfer (attempt 1)
+[sorting_fsm-7] [INFO] [1797777791.511054857] [sorting_fsm]: [STATE] RELEASING
+[sorting_fsm-7] [INFO] [1797777791.512163228] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-7] [INFO] [1797777792.424628163] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-7] [INFO] [1797777792.425723481] [sorting_fsm]: OK: drop (attempt 1)
+[sorting_fsm-7] [INFO] [1797777793.126346558] [sorting_fsm]: 夹爪 OPEN
+[sorting_fsm-7] [INFO] [1797777793.426695484] [sorting_fsm]: 释放 DETACH -> parcel_hb_light
+[sorting_fsm-7] [INFO] [1797777793.727845864] [move_group_interface]: Plan and Execute request accepted
+[weight_node-4] [INFO] [1797777794.079343356] [weight_hb_heavy]: [河北] parcel=parcel_hb_heavy link=parcel_hb_heavy z=0.630 mass=5.000 kg -> 重物
+[sorting_fsm-7] [INFO] [1797777794.641290427] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-7] [INFO] [1797777794.642246314] [sorting_fsm]: OK: lift_out (attempt 1)
+[sorting_fsm-7] [INFO] [1797777794.642306957] [sorting_fsm]: [STATE] RESET
+[sorting_fsm-7] [INFO] [1797777794.643053117] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-7] [INFO] [1797777800.179798423] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-7] [INFO] [1797777800.180591546] [sorting_fsm]: ===== Parcel 4/6: parcel_hb_heavy (河北) =====
+[sorting_fsm-7] [INFO] [1797777800.180640453] [sorting_fsm]: [STATE] CONVEYING
+[sorting_fsm-7] [INFO] [1797777800.180650072] [sorting_fsm]: 主传送带: parcel_hb_heavy 已到达取件点 (x=-0.002, y=0.480, z=0.630)
+[sorting_fsm-7] [INFO] [1797777800.180662073] [sorting_fsm]: [STATE] WEIGHING
+[sorting_fsm-7] [INFO] [1797777800.180670745] [sorting_fsm]: 模拟称重: parcel=parcel_hb_heavy mass=5.00 kg -> 重物
+[sorting_fsm-7] [INFO] [1797777800.180677244] [sorting_fsm]: 称重结果: parcel=parcel_hb_heavy region=河北 class=重物 mass=5.00 kg -> 目标通道 x=0.535 m
+[sorting_fsm-7] [INFO] [1797777800.180683804] [sorting_fsm]: [STATE] PICK_APPROACH
+[sorting_fsm-7] [INFO] [1797777800.181406611] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-7] [INFO] [1797777803.991508198] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-7] [INFO] [1797777803.991714290] [sorting_fsm]: OK: pick_approach (attempt 1)
+[sorting_fsm-7] [INFO] [1797777803.991798542] [sorting_fsm]: [STATE] PICKING
+[sorting_fsm-7] [INFO] [1797777803.992531227] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-7] [INFO] [1797777804.177982917] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-7] [INFO] [1797777804.178023416] [sorting_fsm]: OK: pick (attempt 1)
+[sorting_fsm-7] [INFO] [1797777805.078297292] [sorting_fsm]: 夹爪 CLOSED
+[sorting_fsm-7] [INFO] [1797777805.078524626] [sorting_fsm]: 夹爪闭合，夹取保持 ATTACH -> parcel_hb_heavy
+[sorting_fsm-7] [INFO] [1797777805.378741041] [sorting_fsm]: [STATE] LIFTING
+[sorting_fsm-7] [INFO] [1797777805.379728404] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-7] [INFO] [1797777806.776028145] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-7] [INFO] [1797777806.777147480] [sorting_fsm]: OK: lift (attempt 1)
+[sorting_fsm-7] [INFO] [1797777807.577575834] [sorting_fsm]: [STATE] TRANSFER
+[sorting_fsm-7] [INFO] [1797777807.580317589] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-7] [INFO] [1797777810.070355750] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-7] [INFO] [1797777810.071407433] [sorting_fsm]: OK: transfer (attempt 1)
+[sorting_fsm-7] [INFO] [1797777810.071478034] [sorting_fsm]: [STATE] RELEASING
+[sorting_fsm-7] [INFO] [1797777810.072867518] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-7] [INFO] [1797777810.962561318] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-7] [INFO] [1797777810.963525433] [sorting_fsm]: OK: drop (attempt 1)
+[sorting_fsm-7] [INFO] [1797777811.663873781] [sorting_fsm]: 夹爪 OPEN
+[sorting_fsm-7] [INFO] [1797777811.964238084] [sorting_fsm]: 释放 DETACH -> parcel_hb_heavy
+[sorting_fsm-7] [INFO] [1797777812.265498912] [move_group_interface]: Plan and Execute request accepted
+[weight_node-5] [INFO] [1797777812.638262262] [weight_hn_light]: [河南] parcel=parcel_hn_light link=parcel_hn_light z=0.630 mass=1.000 kg -> 轻物
+[sorting_fsm-7] [INFO] [1797777813.220324830] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-7] [INFO] [1797777813.221092811] [sorting_fsm]: OK: lift_out (attempt 1)
+[sorting_fsm-7] [INFO] [1797777813.221167804] [sorting_fsm]: [STATE] RESET
+[sorting_fsm-7] [INFO] [1797777813.222148563] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-7] [INFO] [1797777817.104306828] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-7] [INFO] [1797777817.105228301] [sorting_fsm]: ===== Parcel 5/6: parcel_hn_light (河南) =====
+[sorting_fsm-7] [INFO] [1797777817.105383348] [sorting_fsm]: [STATE] CONVEYING
+[sorting_fsm-7] [INFO] [1797777817.105405974] [sorting_fsm]: 主传送带: parcel_hn_light 已到达取件点 (x=-0.002, y=0.480, z=0.630)
+[sorting_fsm-7] [INFO] [1797777817.105432306] [sorting_fsm]: [STATE] WEIGHING
+[sorting_fsm-7] [INFO] [1797777817.105449782] [sorting_fsm]: 模拟称重: parcel=parcel_hn_light mass=1.00 kg -> 轻物
+[sorting_fsm-7] [INFO] [1797777817.105464539] [sorting_fsm]: 称重结果: parcel=parcel_hn_light region=河南 class=轻物 mass=1.00 kg -> 目标通道 x=0.705 m
+[sorting_fsm-7] [INFO] [1797777817.105481336] [sorting_fsm]: [STATE] PICK_APPROACH
+[sorting_fsm-7] [INFO] [1797777817.106482784] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-7] [INFO] [1797777821.941621877] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-7] [INFO] [1797777821.941992034] [sorting_fsm]: OK: pick_approach (attempt 1)
+[sorting_fsm-7] [INFO] [1797777821.942064264] [sorting_fsm]: [STATE] PICKING
+[sorting_fsm-7] [INFO] [1797777821.943277623] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-7] [INFO] [1797777823.328075209] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-7] [INFO] [1797777823.328401733] [sorting_fsm]: OK: pick (attempt 1)
+[sorting_fsm-7] [INFO] [1797777824.228648830] [sorting_fsm]: 夹爪 CLOSED
+[sorting_fsm-7] [INFO] [1797777824.228799652] [sorting_fsm]: 夹爪闭合，夹取保持 ATTACH -> parcel_hn_light
+[sorting_fsm-7] [INFO] [1797777824.529034865] [sorting_fsm]: [STATE] LIFTING
+[sorting_fsm-7] [INFO] [1797777824.531440681] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-7] [INFO] [1797777826.177482230] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-7] [INFO] [1797777826.177788087] [sorting_fsm]: OK: lift (attempt 1)
+[sorting_fsm-7] [INFO] [1797777826.978035614] [sorting_fsm]: [STATE] TRANSFER
+[sorting_fsm-7] [INFO] [1797777826.979532131] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-7] [INFO] [1797777830.352607535] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-7] [INFO] [1797777830.352992240] [sorting_fsm]: OK: transfer (attempt 1)
+[sorting_fsm-7] [INFO] [1797777830.353055761] [sorting_fsm]: [STATE] RELEASING
+[sorting_fsm-7] [INFO] [1797777830.353786592] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-7] [INFO] [1797777831.303452423] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-7] [INFO] [1797777831.304448163] [sorting_fsm]: OK: drop (attempt 1)
+[sorting_fsm-7] [INFO] [1797777832.005270032] [sorting_fsm]: 夹爪 OPEN
+[sorting_fsm-7] [INFO] [1797777832.305767397] [sorting_fsm]: 释放 DETACH -> parcel_hn_light
+[sorting_fsm-7] [INFO] [1797777832.607313425] [move_group_interface]: Plan and Execute request accepted
+[weight_node-6] [INFO] [1797777832.996600137] [weight_hn_heavy]: [河南] parcel=parcel_hn_heavy link=parcel_hn_heavy z=0.630 mass=5.000 kg -> 重物
+[sorting_fsm-7] [INFO] [1797777833.507345479] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-7] [INFO] [1797777833.507547773] [sorting_fsm]: OK: lift_out (attempt 1)
+[sorting_fsm-7] [INFO] [1797777833.507589708] [sorting_fsm]: [STATE] RESET
+[sorting_fsm-7] [INFO] [1797777833.508411782] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-7] [INFO] [1797777838.068192686] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-7] [INFO] [1797777838.069140330] [sorting_fsm]: ===== Parcel 6/6: parcel_hn_heavy (河南) =====
+[sorting_fsm-7] [INFO] [1797777838.069254768] [sorting_fsm]: [STATE] CONVEYING
+[sorting_fsm-7] [INFO] [1797777838.069278073] [sorting_fsm]: 主传送带: parcel_hn_heavy 已到达取件点 (x=-0.002, y=0.480, z=0.630)
+[sorting_fsm-7] [INFO] [1797777838.069396654] [sorting_fsm]: [STATE] WEIGHING
+[sorting_fsm-7] [INFO] [1797777838.069424698] [sorting_fsm]: 模拟称重: parcel=parcel_hn_heavy mass=5.00 kg -> 重物
+[sorting_fsm-7] [INFO] [1797777838.069443109] [sorting_fsm]: 称重结果: parcel=parcel_hn_heavy region=河南 class=重物 mass=5.00 kg -> 目标通道 x=0.875 m
+[sorting_fsm-7] [INFO] [1797777838.069462502] [sorting_fsm]: [STATE] PICK_APPROACH
+[sorting_fsm-7] [INFO] [1797777838.070441409] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-7] [INFO] [1797777842.201553662] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-7] [INFO] [1797777842.202316591] [sorting_fsm]: OK: pick_approach (attempt 1)
+[sorting_fsm-7] [INFO] [1797777842.202406049] [sorting_fsm]: [STATE] PICKING
+[sorting_fsm-7] [INFO] [1797777842.203002581] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-7] [INFO] [1797777843.529160732] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-7] [INFO] [1797777843.529557009] [sorting_fsm]: OK: pick (attempt 1)
+[sorting_fsm-7] [INFO] [1797777844.429857395] [sorting_fsm]: 夹爪 CLOSED
+[sorting_fsm-7] [INFO] [1797777844.429975738] [sorting_fsm]: 夹爪闭合，夹取保持 ATTACH -> parcel_hn_heavy
+[sorting_fsm-7] [INFO] [1797777844.730267740] [sorting_fsm]: [STATE] LIFTING
+[sorting_fsm-7] [INFO] [1797777844.731995643] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-7] [INFO] [1797777846.105379108] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-7] [INFO] [1797777846.105888929] [sorting_fsm]: OK: lift (attempt 1)
+[sorting_fsm-7] [INFO] [1797777846.906179661] [sorting_fsm]: [STATE] TRANSFER
+[sorting_fsm-7] [INFO] [1797777846.907010243] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-7] [INFO] [1797777849.850119366] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-7] [INFO] [1797777849.851032794] [sorting_fsm]: OK: transfer (attempt 1)
+[sorting_fsm-7] [INFO] [1797777849.851083474] [sorting_fsm]: [STATE] RELEASING
+[sorting_fsm-7] [INFO] [1797777849.852352974] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-7] [INFO] [1797777850.710072134] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-7] [INFO] [1797777850.710521173] [sorting_fsm]: OK: drop (attempt 1)
+[sorting_fsm-7] [INFO] [1797777851.411096505] [sorting_fsm]: 夹爪 OPEN
+[sorting_fsm-7] [INFO] [1797777851.711498252] [sorting_fsm]: 释放 DETACH -> parcel_hn_heavy
+[sorting_fsm-7] [INFO] [1797777852.012393648] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-7] [INFO] [1797777852.883341268] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-7] [INFO] [1797777852.884116751] [sorting_fsm]: OK: lift_out (attempt 1)
+[sorting_fsm-7] [INFO] [1797777852.884845151] [sorting_fsm]: [STATE] RESET
+[sorting_fsm-7] [INFO] [1797777852.885540621] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-7] [INFO] [1797777856.817663051] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-7] [INFO] [1797777856.817739458] [sorting_fsm]: [STATE] OUTFEED
+[sorting_fsm-7] [INFO] [1797777861.324746505] [sorting_fsm]: 地区传送带: 6 个包裹均已到达末端通道
+[sorting_fsm-7] [INFO] [1797777861.324883878] [sorting_fsm]: ========== 分拣结果汇总 ==========
+[sorting_fsm-7] [INFO] [1797777861.324897788] [sorting_fsm]: parcel_sd_light | 山东 | 1.0 kg | 轻物 | 通道x=0.025 | 最终位姿(0.025, 2.642, 0.630)
+[sorting_fsm-7] [INFO] [1797777861.324911208] [sorting_fsm]: parcel_sd_heavy | 山东 | 5.0 kg | 重物 | 通道x=0.195 | 最终位姿(0.195, 2.642, 0.630)
+[sorting_fsm-7] [INFO] [1797777861.324917169] [sorting_fsm]: parcel_hb_light | 河北 | 1.0 kg | 轻物 | 通道x=0.365 | 最终位姿(0.383, 2.642, 0.630)
+[sorting_fsm-7] [INFO] [1797777861.324922923] [sorting_fsm]: parcel_hb_heavy | 河北 | 5.0 kg | 重物 | 通道x=0.535 | 最终位姿(0.535, 2.642, 0.630)
+[sorting_fsm-7] [INFO] [1797777861.324928102] [sorting_fsm]: parcel_hn_light | 河南 | 1.0 kg | 轻物 | 通道x=0.705 | 最终位姿(0.723, 2.642, 0.630)
+[sorting_fsm-7] [INFO] [1797777861.324933083] [sorting_fsm]: parcel_hn_heavy | 河南 | 5.0 kg | 重物 | 通道x=0.875 | 最终位姿(0.875, 2.550, 0.630)
+[sorting_fsm-7] [INFO] [1797777861.324939753] [sorting_fsm]: 统计: 共 6 个包裹（1kg 轻物×3，5kg 重物×3，阈值 3kg）
+[sorting_fsm-7] [INFO] [1797777861.324955438] [sorting_fsm]: [STATE] COMPLETE
+[INFO] [sorting_fsm-7]: process has finished cleanly [pid 73135]

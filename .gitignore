@@ -19,3 +19,28 @@ Desktop.ini
 
 # Local backup of upstream abb_ros2 git metadata
 .abb_ros2_upstream_git/
+
+# 仿真过程原始截图/录屏（体积大、可复现；精选图见 docs/evidence/）
+captures_*/
+final_close_pngs*/
+cam_test_*/
+cam_new_home/
+cam_mid_test/
+cam_wide_test/
+captures_front_test/
+frame_*.png
+zoom_*.png
+camera_test.png
+camera_view*.png
+demo_green_*.png
+gazebo_printwindow.png
+gui_shot_test.png
+record_test.png
+record_test.mp4
+scene_new*.png
+*.mp4
+*.req
+
+# 临时拼图/帧文件
+_*.jpg
+_*.png

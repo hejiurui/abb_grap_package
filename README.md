@@ -1,10 +1,12 @@
 # 基于 ABB 机器人的快递包裹分拣系统设计（Gazebo 仿真）
 
-> 毕业设计项目 · ROS 2 Humble + Gazebo Fortress + MoveIt 2 · ABB IRB 1200-5/90
+> 毕业设计项目 · ROS 2 Humble + Gazebo Fortress 6.18 + MoveIt 2 · ABB IRB 1200-7/0.70
 
 ## 项目简介
 
-本仓库为毕业设计《基于 ABB 机器人的快递包裹分拣系统设计》的仿真实施资料与基础工程。方案以 **ABB IRB 1200-5/90** 六轴机器人为执行机构，在 **Gazebo Fortress** 中搭建快递包裹分拣工作站：主传送带送料 → 视觉/面单识别地区 → 机械臂小角度抓取并垂直投放到地区通道 → 通道内称重并完成二级重量分档。
+本仓库为毕业设计《基于 ABB 机器人的快递包裹分拣系统设计》的仿真实施资料与基础工程。方案以任务书原型号 **ABB IRB 1200-7/0.70** 六轴机器人为执行机构，在 **Gazebo Fortress** 中搭建快递包裹分拣工作站：
+
+**六包裹主传送带送料 → 主带称重板称重（>3 kg 重物，≤3 kg 轻物）→ 地区识别 → 机械臂按地区抓取投放 → 每个地区重物/轻物双皮带输送 → 6 个独立终端通道。**
 
 相较于开题阶段拟采用的 RobotStudio 路线，实施阶段改用开源 ROS 2 + Gazebo 技术栈，便于复现与后续扩展；两者在工艺环节与验证指标上保持一致。
 
@@ -12,44 +14,70 @@
 
 | 项目 | 参数 |
 |---|---|
-| 机器人 | ABB IRB 1200-5/90（臂展 0.90 m，负载 5 kg） |
-| 机器人基座 | (x=0.15, y=0.12, z=0.30) m |
-| 取件点 | (0.00, 0.48, 0.29) m |
-| 地区通道 | 山东 / 河北 / 河南，通道入口 y=0.57 m，x=0.00 / 0.15 / 0.30 m |
-| 最大 J1 回转 | 约 36°（取件 → 河南通道） |
-| 二级分档 | S1 / S2 / S3 / E2（按重量） |
+| 机器人 | ABB IRB 1200-7/0.70（臂展 0.70 m，负载 7 kg） |
+| 机器人基座 | 世界坐标 `(0.45, 0.33, 0.45)` m |
+| 主传送带 | 中心 `(-1.70, 0.48)`，`3.60 × 0.55 m`，带面 `z=0.55 m` |
+| 主带称重板 | `0.98 × 0.53 × 0.02 m`，顶面 `z≈0.552 m`，单取件称重工位 |
+| 称重分界 | `>3 kg` 重物；`≤3 kg` 轻物 |
+| 包裹 | 6 个动态包裹：1 kg×3（轻物）+ 5 kg×3（重物） |
+| 包裹尺寸 | `0.14 × 0.20 × 0.16 m` |
+| 地区双皮带 | 山东 / 河北 / 河南，每组一条重物带 + 一条轻物带 |
+| 地区带尺寸 | 每组宽 `0.34 m`、长 `1.80 m`；入口 `y=0.80`，停稳 `y=2.64` |
+| 输出通道 | 3 地区 × 2 重量类 = **6 个独立通道** |
+| 末端夹具 | 双指平行夹爪（开口约 0.21 m） |
 
-![布局预览](layout_preview_v4.png)
+![布局预览](layout_preview_v6.png)
 
 ## 目录说明
 
 | 路径 | 内容 |
 |---|---|
-| `快递分拣系统改造方案.md` | v3.1 总体方案：布局优化、场景建模、识别与重量分拣、状态机、ROS 2 接口、验证清单与里程碑 |
-| `layout_preview_v4.png` | 分拣工作站俯视布局预览图 |
+| `快递分拣系统改造方案.md` | **v4.0 总体方案**：IRB 1200-7/0.70、主带称重、地区重/轻双皮带、六通道布局、场景建模、状态机、ROS 2 接口、验证结果与里程碑 |
+| `layout_preview_v6.png` | IRB 1200-7/0.70 + 六车道布局俯视预览图 |
 | `任务书-基于ABB机器人的快递包裹分拣系统设计.docx` | 学校毕业设计任务书 |
 | `开题报告-基于ABB机器人的快递包裹分拣系统设计.doc` | 开题报告 |
-| `abb_ros2_check/` | `PickNikRobotics/abb_ros2` Humble 分支源码快照（commit `0b4b29e`），含 `abb_irb1200_support` 与 MoveIt 配置，Apache-2.0 |
+| `abb_ros2_check/` | `PickNikRobotics/abb_ros2` Humble 分支源码快照（含 `abb_irb1200_support` 与 MoveIt 配置，Apache-2.0） |
+| `src/` | ROS 2 工程源码：`abbsort_*` 功能包 + `abb_irb1200` 描述/MoveIt 配置（与 WSL `~/abbsort_ws/src` 同步） |
+| `start_abbsort.sh` / `setup_abbsort_env.sh` / `verify_abbsort.sh` | WSL 启动、环境与验证脚本 |
+| `validation_logs/` | 六包裹端到端全流程验证日志 |
+| `docs/evidence/` | 仿真证据截图：布局总览、分拣场景、抓取特写、Gazebo 实体树 |
+| `tools/` | 辅助脚本：截图、位姿采样/分析、相机设置、布局图绘制 |
+| `项目遗留问题与未实现功能说明.md` | 当前实现边界、遗留问题与后续计划 |
+
+## 仿真工程
+
+- 仓库内 `src/` 为 WSL 工作空间 `~/abbsort_ws/src` 的同步副本；三个 `.sh` 脚本按本机 `/home/lian/abbsort_ws` 路径编写，换机运行时需修改路径
+- WSL2 工作空间：`/home/lian/abbsort_ws`
+- Windows 访问：`\\wsl.localhost\Ubuntu-22.04\home\lian\abbsort_ws`
+- 主要包：`abbsort_description`、`abbsort_gazebo`、`abbsort_control`、`abbsort_perception`、`abbsort_task`、`abbsort_msgs`
+- 快速启动：
+
+```bash
+cd ~/abbsort_ws
+./start_abbsort.sh          # headless
+source ~/abbsort_ws/setup_abbsort_env.sh
+ros2 launch abbsort_task sorting_demo.launch.py
+ros2 service call /sorting/start std_srvs/srv/Trigger "{}"
+```
 
 ## 软件栈
 
-- Ubuntu 22.04（WSL2 或原生）
+- Ubuntu 22.04（WSL2）
 - ROS 2 Humble
-- Gazebo Fortress（`ros_gz_sim`）
-- MoveIt 2 + OMPL
+- Gazebo Fortress（Gazebo Sim 6.18.0，`ros_gz_sim`）
+- MoveIt 2 + Pilz PTP
 - `ros2_control` + `gz_ros2_control`
-- OpenCV（HSV 色标）/ AprilTag 或 QR 识别
 - C++17
 
-## 后续工作（M0–M6）
+## 当前进度
 
-- [ ] M0 建立 ROS 2 包结构与启动文件
-- [ ] M1 机器人、主带、三条垂直地区通道与包裹模型
-- [ ] M2 主带送料、停带与地区识别
-- [ ] M3 MoveIt 小角度抓取与三通道投放
-- [ ] M4 称重节点与二级分档
-- [ ] M5 状态机、异常复位、日志与节拍统计
-- [ ] M6 验证视频、截图、数据表与论文对应章节
+- [x] M0 建立 ROS 2 包结构与启动文件
+- [x] M1 机器人、主带、称重板、三组地区双皮带与包裹模型
+- [ ] M2 真实相机/AprilTag 识别（当前按包裹模型名判定地区）
+- [x] M3 MoveIt 抓取与六种目标位姿 IK 验证
+- [x] M4 主带称重、3 kg 分档、地区重/轻双带与 6 个独立出口（六包裹 6/6 已验证）
+- [x] M5 状态机、运动学抓取、日志与验证脚本
+- [ ] M6 验证视频、截图与论文对应章节
 
 ## 说明
 

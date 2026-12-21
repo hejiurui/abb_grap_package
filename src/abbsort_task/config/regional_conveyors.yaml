@@ -1,0 +1,44 @@
+regional_conveyor_sd:
+  ros__parameters:
+    code: sd
+    parcel_frame: parcel_sd_light
+    region_id: 山东
+    mass_kg: 1.0
+    lane_x: 0.11
+    lane_offset: 0.085
+    entry_y: 0.80
+    end_y: 2.64
+    belt_top_z: 0.55
+    parcel_height: 0.16
+    speed: 0.20
+    heavy_threshold_kg: 3.0
+
+regional_conveyor_hb:
+  ros__parameters:
+    code: hb
+    parcel_frame: parcel_hb_light
+    region_id: 河北
+    mass_kg: 1.0
+    lane_x: 0.45
+    lane_offset: 0.085
+    entry_y: 0.80
+    end_y: 2.64
+    belt_top_z: 0.55
+    parcel_height: 0.16
+    speed: 0.20
+    heavy_threshold_kg: 3.0
+
+regional_conveyor_hn:
+  ros__parameters:
+    code: hn
+    parcel_frame: parcel_hn_light
+    region_id: 河南
+    mass_kg: 1.0
+    lane_x: 0.79
+    lane_offset: 0.085
+    entry_y: 0.80
+    end_y: 2.64
+    belt_top_z: 0.55
+    parcel_height: 0.16
+    speed: 0.20
+    heavy_threshold_kg: 3.0

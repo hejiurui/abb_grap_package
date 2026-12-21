@@ -1,0 +1,46 @@
+sorting_fsm:
+  ros__parameters:
+    robot_base_x: 0.45
+    robot_base_y: 0.33
+    robot_base_z: 0.45
+
+    # 六个包裹统一由主传送带送到机器人下方同一取件工位
+    pick_x: 0.00
+    pick_y: 0.48
+    pick_z: 0.64
+    approach_z: 0.83
+
+    # 包裹处理顺序（与主传送带上料队列一致）
+    parcel_order:
+      - parcel_sd_light
+      - parcel_sd_heavy
+      - parcel_hb_light
+      - parcel_hb_heavy
+      - parcel_hn_light
+      - parcel_hn_heavy
+
+    # 夹爪开合量（左右手指关节行程）
+    gripper_open: 0.00
+    gripper_close: 0.04
+
+    chute_x_sd: 0.11
+    chute_x_hb: 0.45
+    chute_x_hn: 0.79
+    lane_offset: 0.085
+    chute_y: 0.80
+    chute_z: 0.68
+    chute_approach_z: 0.76
+
+    convey_timeout: 60.0
+    weight_timeout: 20.0
+    outfeed_timeout: 40.0
+    outfeed_y_min: 2.54
+    heavy_threshold_kg: 3.0
+
+    home_j2: -30.0
+    home_j3: 45.0
+    home_j5: -60.0
+
+    weight_classes:
+      轻物: {min: 0.00, max: 3.00}
+      重物: {min: 3.00, max: 100.00}

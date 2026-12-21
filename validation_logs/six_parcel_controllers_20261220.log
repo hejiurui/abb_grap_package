@@ -1,0 +1,15 @@
+[INFO] [launch]: All log files can be found below /home/lian/.ros/log/2026-12-20-22-41-40-156791-DESKTOP-0FR5C6D-72879
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [spawner-1]: process started with pid [72885]
+[INFO] [spawner-2]: process started with pid [72887]
+[INFO] [spawner-3]: process started with pid [72889]
+[spawner-1] [INFO] [1797777701.005586060] [spawner_arm_controller]: waiting for service /controller_manager/list_controllers to become available...
+[spawner-3] [INFO] [1797777701.013049756] [spawner_gripper_controller]: [94mLoaded [1mgripper_controller[0m
+[spawner-2] [INFO] [1797777701.047697566] [spawner_joint_state_broadcaster]: [94mLoaded [1mjoint_state_broadcaster[0m
+[spawner-3] [INFO] [1797777701.106904264] [spawner_gripper_controller]: [92mConfigured and activated [1mgripper_controller[0m
+[spawner-2] [INFO] [1797777701.192815388] [spawner_joint_state_broadcaster]: [92mConfigured and activated [1mjoint_state_broadcaster[0m
+[INFO] [spawner-3]: process has finished cleanly [pid 72889]
+[INFO] [spawner-2]: process has finished cleanly [pid 72887]
+[spawner-1] [INFO] [1797777703.538906394] [spawner_arm_controller]: [94mLoaded [1marm_controller[0m
+[spawner-1] [INFO] [1797777703.571937937] [spawner_arm_controller]: [92mConfigured and activated [1marm_controller[0m
+[INFO] [spawner-1]: process has finished cleanly [pid 72885]

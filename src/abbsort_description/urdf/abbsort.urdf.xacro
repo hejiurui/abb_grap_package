@@ -1,0 +1,91 @@
+<?xml version="1.0"?>
+<robot name="abbsort_abb1200_7_70" xmlns:xacro="http://ros.org/wiki/xacro">
+  <xacro:arg name="use_fake_hardware" default="true"/>
+  <xacro:include filename="$(find abb_irb1200_support)/urdf/irb1200_7_70_macro.xacro"/>
+  <xacro:abb_irb1200_7_70 prefix=""/>
+  <link name="world"/>
+  <joint name="world_base_joint" type="fixed">
+    <parent link="world"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+  <!-- 双指平行夹爪 -->
+  <link name="gripper_base_link">
+    <inertial>
+      <mass value="0.25"/>
+      <inertia ixx="0.0004" ixy="0" ixz="0" iyy="0.0005" iyz="0" izz="0.0005"/>
+    </inertial>
+    <visual>
+      <geometry><box size="0.30 0.14 0.06"/></geometry>
+      <material name="gripper_dark"><color rgba="0.18 0.20 0.23 1"/></material>
+    </visual>
+  </link>
+  <joint name="gripper_base_joint" type="fixed">
+    <parent link="tool0"/>
+    <child link="gripper_base_link"/>
+    <origin xyz="0 0 0.025" rpy="0 0 0"/>
+  </joint>
+
+  <link name="gripper_left_finger">
+    <inertial>
+      <mass value="0.08"/>
+      <inertia ixx="0.00006" ixy="0" ixz="0" iyy="0.0002" iyz="0" izz="0.0002"/>
+    </inertial>
+    <visual>
+      <geometry><box size="0.03 0.24 0.18"/></geometry>
+      <material name="gripper_metal"><color rgba="0.55 0.58 0.62 1"/></material>
+    </visual>
+  </link>
+  <joint name="gripper_left_joint" type="prismatic">
+    <parent link="gripper_base_link"/>
+    <child link="gripper_left_finger"/>
+    <origin xyz="-0.12 0 0.10" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="0.0" upper="0.04" effort="30.0" velocity="0.20"/>
+    <dynamics damping="0.5" friction="0.05"/>
+  </joint>
+
+  <link name="gripper_right_finger">
+    <inertial>
+      <mass value="0.08"/>
+      <inertia ixx="0.00006" ixy="0" ixz="0" iyy="0.0002" iyz="0" izz="0.0002"/>
+    </inertial>
+    <visual>
+      <geometry><box size="0.03 0.24 0.18"/></geometry>
+      <material name="gripper_metal"><color rgba="0.55 0.58 0.62 1"/></material>
+    </visual>
+  </link>
+  <joint name="gripper_right_joint" type="prismatic">
+    <parent link="gripper_base_link"/>
+    <child link="gripper_right_finger"/>
+    <origin xyz="0.12 0 0.10" rpy="0 0 0"/>
+    <axis xyz="-1 0 0"/>
+    <limit lower="0.0" upper="0.04" effort="30.0" velocity="0.20"/>
+    <dynamics damping="0.5" friction="0.05"/>
+  </joint>
+
+  <link name="gripper_tcp"/>
+  <joint name="gripper_tcp_joint" type="fixed">
+    <parent link="gripper_base_link"/>
+    <child link="gripper_tcp"/>
+    <origin xyz="0 0 0.10" rpy="0 0 0"/>
+  </joint>
+
+  <gazebo reference="gripper_left_finger">
+    <mu1>5.0</mu1><mu2>5.0</mu2>
+    <material>Gazebo/Grey</material>
+  </gazebo>
+  <gazebo reference="gripper_right_finger">
+    <mu1>5.0</mu1><mu2>5.0</mu2>
+    <material>Gazebo/Grey</material>
+  </gazebo>
+  <gazebo reference="gripper_base_link">
+    <material>Gazebo/DarkGrey</material>
+  </gazebo>
+  <gazebo reference="base_link">
+    <mu1>10.0</mu1>
+    <mu2>10.0</mu2>
+  </gazebo>
+
+  <xacro:include filename="$(find abbsort_description)/urdf/abbsort_plugins.xacro"/>
+</robot>
