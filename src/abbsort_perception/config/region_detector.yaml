@@ -1,0 +1,14 @@
+region_detector:
+  ros__parameters:
+    use_sim_time: true
+    # 取件点包裹顶部色标在 base_link 下的高度：世界 z=0.713 - 基座 z=0.45
+    plane_z: 0.263
+    min_area: 200.0
+    image_topic: /camera/image_raw
+    camera_info_topic: /camera/camera_info
+    optical_frame: camera_link_optical
+    base_frame: base_link
+    pick_x: -0.45
+    pick_y: 0.15
+    pick_radius_x: 0.13
+    pick_radius_y: 0.15

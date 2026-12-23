@@ -8,6 +8,7 @@ from moveit_configs_utils import MoveItConfigsBuilder
 
 def generate_launch_description():
     task_share = get_package_share_directory("abbsort_task")
+    perception_share = get_package_share_directory("abbsort_perception")
     desc_share = get_package_share_directory("abbsort_description")
     moveit_share = get_package_share_directory("abb_irb1200_7_70_moveit_config")
     moveit_config = (
@@ -38,6 +39,13 @@ def generate_launch_description():
             "hn_light", "hn_heavy",
         )
     ]
+    region_detector = Node(
+        package="abbsort_perception",
+        executable="region_detector",
+        name="region_detector",
+        output="screen",
+        parameters=[os.path.join(perception_share, "config", "region_detector.yaml")],
+    )
     fsm = Node(
         package="abbsort_task",
         executable="sorting_fsm",
@@ -49,6 +57,7 @@ def generate_launch_description():
         ],
     )
     return LaunchDescription([
+        region_detector,
         *weight_nodes,
         fsm,
     ])

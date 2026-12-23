@@ -2,6 +2,7 @@
 set -eo pipefail
 
 source /home/lian/abbsort_ws/setup_abbsort_env.sh
+export DISPLAY="${DISPLAY:-:0}"
 
 if [[ "${1:-}" == "--gui" ]]; then
   export ABBSORT_GUI=1

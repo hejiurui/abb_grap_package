@@ -1,0 +1,335 @@
+[INFO] [launch]: All log files can be found below /home/lian/.ros/log/2026-12-21-22-18-26-589970-DESKTOP-0FR5C6D-90184
+[INFO] [launch]: Default logging verbosity is set to INFO
+WARNING:root:[33;21mCannot infer URDF from `/home/lian/abbsort_ws/install/abb_irb1200_7_70_moveit_config/share/abb_irb1200_7_70_moveit_config`. -- using config/abb_irb1200_7_70.urdf[0m
+WARNING:root:[33;21mCannot infer SRDF from `/home/lian/abbsort_ws/install/abb_irb1200_7_70_moveit_config/share/abb_irb1200_7_70_moveit_config`. -- using config/abb_irb1200_7_70.srdf[0m
+[INFO] [region_detector-1]: process started with pid [90193]
+[INFO] [weight_node-2]: process started with pid [90195]
+[INFO] [weight_node-3]: process started with pid [90197]
+[INFO] [weight_node-4]: process started with pid [90199]
+[INFO] [weight_node-5]: process started with pid [90201]
+[INFO] [weight_node-6]: process started with pid [90205]
+[INFO] [weight_node-7]: process started with pid [90208]
+[INFO] [sorting_fsm-8]: process started with pid [90212]
+[weight_node-2] [INFO] [1797862706.780152583] [weight_sd_light]: weight_node started: id=parcel_sd_light frame=parcel_sd_light mass=1.000 kg
+[weight_node-5] [INFO] [1797862706.833061702] [weight_hb_heavy]: weight_node started: id=parcel_hb_heavy frame=parcel_hb_heavy mass=5.000 kg
+[weight_node-3] [INFO] [1797862706.844013775] [weight_sd_heavy]: weight_node started: id=parcel_sd_heavy frame=parcel_sd_heavy mass=5.000 kg
+[weight_node-4] [INFO] [1797862706.860653851] [weight_hb_light]: weight_node started: id=parcel_hb_light frame=parcel_hb_light mass=1.000 kg
+[weight_node-7] [INFO] [1797862706.911542358] [weight_hn_heavy]: weight_node started: id=parcel_hn_heavy frame=parcel_hn_heavy mass=5.000 kg
+[weight_node-6] [INFO] [1797862706.913101359] [weight_hn_light]: weight_node started: id=parcel_hn_light frame=parcel_hn_light mass=1.000 kg
+[region_detector-1] [INFO] [1797862706.939135894] [region_detector]: Region Detector started (plane_z=0.263, pick=(-0.45, 0.15), roi=0.13x0.15)
+[weight_node-2] [INFO] [1797862706.972982173] [weight_sd_light]: [称重] parcel=parcel_sd_light link=parcel_sd_light z=0.630 mass=1.000 kg -> 轻物
+[sorting_fsm-8] [INFO] [1797862707.006865457] [sorting_fsm]: sorting_fsm ready. Call /sorting/start to begin.
+[sorting_fsm-8] [INFO] [1797862707.054217634] [moveit_rdf_loader.rdf_loader]: Loaded robot model in 0.0432519 seconds
+[sorting_fsm-8] [INFO] [1797862707.054299359] [moveit_robot_model.robot_model]: Loading robot model 'abbsort_abb1200_7_70'...
+[sorting_fsm-8] [WARN] [1797862707.068434238] [moveit_robot_model.robot_model]: Link gripper_base_link has visual geometry but no collision geometry. Collision geometry will be left empty. Fix your URDF file by explicitly specifying collision geometry.
+[sorting_fsm-8] [WARN] [1797862707.068478460] [moveit_robot_model.robot_model]: Link gripper_left_finger has visual geometry but no collision geometry. Collision geometry will be left empty. Fix your URDF file by explicitly specifying collision geometry.
+[sorting_fsm-8] [WARN] [1797862707.068484881] [moveit_robot_model.robot_model]: Link gripper_right_finger has visual geometry but no collision geometry. Collision geometry will be left empty. Fix your URDF file by explicitly specifying collision geometry.
+[sorting_fsm-8] [INFO] [1797862707.107781491] [move_group_interface]: Ready to take commands for planning group manipulator.
+[region_detector-1] [INFO] [1797862707.185333227] [region_detector]: 颜色识别: R色 [SD] -> 山东，像素面积=7680，基座坐标=(-0.492, 0.105)
+[region_detector-1] [INFO] [1797862708.218799158] [region_detector]: 颜色识别: R色 [SD] -> 山东，像素面积=7680，基座坐标=(-0.492, 0.105)
+[region_detector-1] [INFO] [1797862709.223825011] [region_detector]: 颜色识别: R色 [SD] -> 山东，像素面积=7680，基座坐标=(-0.492, 0.105)
+[region_detector-1] [INFO] [1797862710.242425455] [region_detector]: 颜色识别: R色 [SD] -> 山东，像素面积=7680，基座坐标=(-0.492, 0.105)
+[region_detector-1] [INFO] [1797862711.264406993] [region_detector]: 颜色识别: R色 [SD] -> 山东，像素面积=7680，基座坐标=(-0.492, 0.105)
+[region_detector-1] [INFO] [1797862712.283750656] [region_detector]: 颜色识别: R色 [SD] -> 山东，像素面积=7680，基座坐标=(-0.492, 0.105)
+[region_detector-1] [INFO] [1797862713.367231552] [region_detector]: 颜色识别: R色 [SD] -> 山东，像素面积=7680，基座坐标=(-0.492, 0.105)
+[sorting_fsm-8] [INFO] [1797862713.711609393] [sorting_fsm]: Start received. Beginning 6-parcel sorting cycle.
+[sorting_fsm-8] [INFO] [1797862713.711770107] [sorting_fsm]: [STATE] INIT
+[sorting_fsm-8] [INFO] [1797862713.713170085] [move_group_interface]: Plan and Execute request accepted
+[region_detector-1] [INFO] [1797862714.470353200] [region_detector]: 颜色识别: R色 [SD] -> 山东，像素面积=7680，基座坐标=(-0.492, 0.105)
+[region_detector-1] [INFO] [1797862715.492088390] [region_detector]: 颜色识别: R色 [SD] -> 山东，像素面积=7680，基座坐标=(-0.492, 0.105)
+[sorting_fsm-8] [INFO] [1797862715.689754048] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-8] [INFO] [1797862716.191284065] [sorting_fsm]: 夹爪 OPEN
+[sorting_fsm-8] [INFO] [1797862716.191362021] [sorting_fsm]: ===== Parcel 1/6: parcel_sd_light =====
+[sorting_fsm-8] [INFO] [1797862716.191376473] [sorting_fsm]: [STATE] CONVEYING
+[sorting_fsm-8] [INFO] [1797862716.191382862] [sorting_fsm]: 主传送带: parcel_sd_light 已到达取件点 (x=-0.002, y=0.480, z=0.630)
+[sorting_fsm-8] [INFO] [1797862716.191392121] [sorting_fsm]: [STATE] WEIGHING
+[sorting_fsm-8] [INFO] [1797862716.191398480] [sorting_fsm]: 模拟称重: parcel=parcel_sd_light mass=1.00 kg -> 轻物
+[sorting_fsm-8] [INFO] [1797862716.191403626] [sorting_fsm]: [STATE] IDENTIFYING
+[sorting_fsm-8] [INFO] [1797862716.391725201] [sorting_fsm]: 颜色识别: parcel=parcel_sd_light R色[SD] -> 山东，置信度=1.00，基座坐标=(-0.492, 0.105)
+[sorting_fsm-8] [INFO] [1797862716.391796581] [sorting_fsm]: 分拣判定: parcel=parcel_sd_light 颜色=R色(SD) -> 山东 | 称重=1.00 kg -> 轻物 | 目标通道 x=0.025 m
+[sorting_fsm-8] [INFO] [1797862716.391812172] [sorting_fsm]: [STATE] PICK_APPROACH
+[sorting_fsm-8] [INFO] [1797862716.392946299] [move_group_interface]: Plan and Execute request accepted
+[region_detector-1] [INFO] [1797862716.593025702] [region_detector]: 颜色识别: R色 [SD] -> 山东，像素面积=7680，基座坐标=(-0.492, 0.105)
+[region_detector-1] [INFO] [1797862717.604012959] [region_detector]: 颜色识别: R色 [SD] -> 山东，像素面积=7680，基座坐标=(-0.492, 0.105)
+[region_detector-1] [INFO] [1797862718.644956055] [region_detector]: 颜色识别: R色 [SD] -> 山东，像素面积=7680，基座坐标=(-0.492, 0.105)
+[sorting_fsm-8] [INFO] [1797862719.845811485] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-8] [INFO] [1797862719.846232426] [sorting_fsm]: OK: pick_approach (attempt 1)
+[sorting_fsm-8] [INFO] [1797862719.846299426] [sorting_fsm]: [STATE] PICKING
+[sorting_fsm-8] [INFO] [1797862719.847257220] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-8] [INFO] [1797862721.424629198] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-8] [INFO] [1797862721.424750024] [sorting_fsm]: OK: pick (attempt 1)
+[sorting_fsm-8] [INFO] [1797862722.324982664] [sorting_fsm]: 夹爪 CLOSED
+[sorting_fsm-8] [INFO] [1797862722.325170384] [sorting_fsm]: 夹爪闭合，夹取保持 ATTACH -> parcel_sd_light
+[sorting_fsm-8] [INFO] [1797862722.625339923] [sorting_fsm]: [STATE] LIFTING
+[sorting_fsm-8] [INFO] [1797862722.626286492] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-8] [INFO] [1797862723.996741105] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-8] [INFO] [1797862723.997728017] [sorting_fsm]: OK: lift (attempt 1)
+[sorting_fsm-8] [INFO] [1797862724.797935711] [sorting_fsm]: [STATE] TRANSFER
+[sorting_fsm-8] [INFO] [1797862724.798944733] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-8] [INFO] [1797862726.743646781] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-8] [INFO] [1797862726.744412908] [sorting_fsm]: OK: transfer (attempt 1)
+[sorting_fsm-8] [INFO] [1797862726.744514302] [sorting_fsm]: [STATE] RELEASING
+[sorting_fsm-8] [INFO] [1797862726.747003153] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-8] [INFO] [1797862727.700187606] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-8] [INFO] [1797862727.701291268] [sorting_fsm]: OK: drop (attempt 1)
+[sorting_fsm-8] [INFO] [1797862728.401639776] [sorting_fsm]: 夹爪 OPEN
+[sorting_fsm-8] [INFO] [1797862728.701906653] [sorting_fsm]: 释放 DETACH -> parcel_sd_light
+[sorting_fsm-8] [INFO] [1797862729.002875912] [move_group_interface]: Plan and Execute request accepted
+[region_detector-1] [INFO] [1797862729.215800521] [region_detector]: 颜色识别: R色 [SD] -> 山东，像素面积=4704，基座坐标=(-0.578, 0.105)
+[weight_node-3] [INFO] [1797862729.343459611] [weight_sd_heavy]: [称重] parcel=parcel_sd_heavy link=parcel_sd_heavy z=0.630 mass=5.000 kg -> 重物
+[sorting_fsm-8] [INFO] [1797862729.828515469] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-8] [INFO] [1797862729.828832614] [sorting_fsm]: OK: lift_out (attempt 1)
+[sorting_fsm-8] [INFO] [1797862729.828908652] [sorting_fsm]: [STATE] RESET
+[sorting_fsm-8] [INFO] [1797862729.829867506] [move_group_interface]: Plan and Execute request accepted
+[region_detector-1] [INFO] [1797862730.256478620] [region_detector]: 颜色识别: R色 [SD] -> 山东，像素面积=7584，基座坐标=(-0.493, 0.105)
+[region_detector-1] [INFO] [1797862731.360310834] [region_detector]: 颜色识别: R色 [SD] -> 山东，像素面积=7680，基座坐标=(-0.492, 0.105)
+[region_detector-1] [INFO] [1797862732.464267534] [region_detector]: 颜色识别: R色 [SD] -> 山东，像素面积=7680，基座坐标=(-0.492, 0.105)
+[sorting_fsm-8] [INFO] [1797862733.500482822] [move_group_interface]: Plan and Execute request complete!
+[region_detector-1] [INFO] [1797862733.501123511] [region_detector]: 颜色识别: R色 [SD] -> 山东，像素面积=7680，基座坐标=(-0.492, 0.105)
+[sorting_fsm-8] [INFO] [1797862733.501255692] [sorting_fsm]: ===== Parcel 2/6: parcel_sd_heavy =====
+[sorting_fsm-8] [INFO] [1797862733.502302066] [sorting_fsm]: [STATE] CONVEYING
+[sorting_fsm-8] [INFO] [1797862733.502312737] [sorting_fsm]: 主传送带: parcel_sd_heavy 已到达取件点 (x=-0.002, y=0.480, z=0.630)
+[sorting_fsm-8] [INFO] [1797862733.502323355] [sorting_fsm]: [STATE] WEIGHING
+[sorting_fsm-8] [INFO] [1797862733.502331164] [sorting_fsm]: 模拟称重: parcel=parcel_sd_heavy mass=5.00 kg -> 重物
+[sorting_fsm-8] [INFO] [1797862733.502336709] [sorting_fsm]: [STATE] IDENTIFYING
+[sorting_fsm-8] [INFO] [1797862733.702732067] [sorting_fsm]: 颜色识别: parcel=parcel_sd_heavy R色[SD] -> 山东，置信度=1.00，基座坐标=(-0.492, 0.105)
+[sorting_fsm-8] [INFO] [1797862733.702859028] [sorting_fsm]: 分拣判定: parcel=parcel_sd_heavy 颜色=R色(SD) -> 山东 | 称重=5.00 kg -> 重物 | 目标通道 x=0.195 m
+[sorting_fsm-8] [INFO] [1797862733.702892693] [sorting_fsm]: [STATE] PICK_APPROACH
+[sorting_fsm-8] [INFO] [1797862733.704399986] [move_group_interface]: Plan and Execute request accepted
+[region_detector-1] [INFO] [1797862734.589525521] [region_detector]: 颜色识别: R色 [SD] -> 山东，像素面积=7680，基座坐标=(-0.492, 0.105)
+[region_detector-1] [INFO] [1797862735.700985121] [region_detector]: 颜色识别: R色 [SD] -> 山东，像素面积=7680，基座坐标=(-0.492, 0.105)
+[region_detector-1] [INFO] [1797862736.777212250] [region_detector]: 颜色识别: R色 [SD] -> 山东，像素面积=7680，基座坐标=(-0.492, 0.105)
+[region_detector-1] [INFO] [1797862737.826067637] [region_detector]: 颜色识别: R色 [SD] -> 山东，像素面积=6496，基座坐标=(-0.492, 0.105)
+[sorting_fsm-8] [INFO] [1797862738.886817870] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-8] [INFO] [1797862738.887811832] [sorting_fsm]: OK: pick_approach (attempt 1)
+[sorting_fsm-8] [INFO] [1797862738.887890673] [sorting_fsm]: [STATE] PICKING
+[sorting_fsm-8] [INFO] [1797862738.888876942] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-8] [INFO] [1797862740.363896870] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-8] [INFO] [1797862740.364824155] [sorting_fsm]: OK: pick (attempt 1)
+[sorting_fsm-8] [INFO] [1797862743.263163025] [sorting_fsm]: 夹爪 CLOSED
+[sorting_fsm-8] [INFO] [1797862743.263254611] [sorting_fsm]: 夹爪闭合，夹取保持 ATTACH -> parcel_sd_heavy
+[sorting_fsm-8] [INFO] [1797862743.563363257] [sorting_fsm]: [STATE] LIFTING
+[sorting_fsm-8] [INFO] [1797862743.564268177] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-8] [INFO] [1797862744.858331821] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-8] [INFO] [1797862744.859450441] [sorting_fsm]: OK: lift (attempt 1)
+[sorting_fsm-8] [INFO] [1797862745.659637577] [sorting_fsm]: [STATE] TRANSFER
+[sorting_fsm-8] [INFO] [1797862745.661041347] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-8] [INFO] [1797862748.004163762] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-8] [INFO] [1797862748.005162345] [sorting_fsm]: OK: transfer (attempt 1)
+[sorting_fsm-8] [INFO] [1797862748.005222216] [sorting_fsm]: [STATE] RELEASING
+[sorting_fsm-8] [INFO] [1797862748.006899000] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-8] [INFO] [1797862748.891578971] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-8] [INFO] [1797862748.892328619] [sorting_fsm]: OK: drop (attempt 1)
+[sorting_fsm-8] [INFO] [1797862749.592555530] [sorting_fsm]: 夹爪 OPEN
+[sorting_fsm-8] [INFO] [1797862749.892866486] [sorting_fsm]: 释放 DETACH -> parcel_sd_heavy
+[sorting_fsm-8] [INFO] [1797862750.194373650] [move_group_interface]: Plan and Execute request accepted
+[region_detector-1] [INFO] [1797862750.437558682] [region_detector]: 颜色识别: G色 [HB] -> 河北，像素面积=6336，基座坐标=(-0.573, 0.105)
+[weight_node-4] [INFO] [1797862750.544382272] [weight_hb_light]: [称重] parcel=parcel_hb_light link=parcel_hb_light z=0.630 mass=1.000 kg -> 轻物
+[sorting_fsm-8] [INFO] [1797862751.144017003] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-8] [INFO] [1797862751.144859652] [sorting_fsm]: OK: lift_out (attempt 1)
+[sorting_fsm-8] [INFO] [1797862751.144934226] [sorting_fsm]: [STATE] RESET
+[sorting_fsm-8] [INFO] [1797862751.146067021] [move_group_interface]: Plan and Execute request accepted
+[region_detector-1] [INFO] [1797862751.558098242] [region_detector]: 颜色识别: G色 [HB] -> 河北，像素面积=7680，基座坐标=(-0.493, 0.105)
+[region_detector-1] [INFO] [1797862752.623175109] [region_detector]: 颜色识别: G色 [HB] -> 河北，像素面积=7680，基座坐标=(-0.492, 0.105)
+[region_detector-1] [INFO] [1797862753.670254895] [region_detector]: 颜色识别: G色 [HB] -> 河北，像素面积=7680，基座坐标=(-0.492, 0.105)
+[region_detector-1] [INFO] [1797862754.698643859] [region_detector]: 颜色识别: G色 [HB] -> 河北，像素面积=7680，基座坐标=(-0.492, 0.105)
+[region_detector-1] [INFO] [1797862755.760460393] [region_detector]: 颜色识别: G色 [HB] -> 河北，像素面积=7680，基座坐标=(-0.492, 0.105)
+[sorting_fsm-8] [INFO] [1797862756.329266478] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-8] [INFO] [1797862756.330406450] [sorting_fsm]: ===== Parcel 3/6: parcel_hb_light =====
+[sorting_fsm-8] [INFO] [1797862756.330669050] [sorting_fsm]: [STATE] CONVEYING
+[sorting_fsm-8] [INFO] [1797862756.330697508] [sorting_fsm]: 主传送带: parcel_hb_light 已到达取件点 (x=-0.002, y=0.480, z=0.630)
+[sorting_fsm-8] [INFO] [1797862756.330725331] [sorting_fsm]: [STATE] WEIGHING
+[sorting_fsm-8] [INFO] [1797862756.330744499] [sorting_fsm]: 模拟称重: parcel=parcel_hb_light mass=1.00 kg -> 轻物
+[sorting_fsm-8] [INFO] [1797862756.330763633] [sorting_fsm]: [STATE] IDENTIFYING
+[sorting_fsm-8] [INFO] [1797862756.581420461] [sorting_fsm]: 颜色识别: parcel=parcel_hb_light G色[HB] -> 河北，置信度=1.00，基座坐标=(-0.492, 0.105)
+[sorting_fsm-8] [INFO] [1797862756.581576187] [sorting_fsm]: 分拣判定: parcel=parcel_hb_light 颜色=G色(HB) -> 河北 | 称重=1.00 kg -> 轻物 | 目标通道 x=0.365 m
+[sorting_fsm-8] [INFO] [1797862756.581615204] [sorting_fsm]: [STATE] PICK_APPROACH
+[sorting_fsm-8] [INFO] [1797862756.582678461] [move_group_interface]: Plan and Execute request accepted
+[region_detector-1] [INFO] [1797862756.866898852] [region_detector]: 颜色识别: G色 [HB] -> 河北，像素面积=7680，基座坐标=(-0.492, 0.105)
+[region_detector-1] [INFO] [1797862757.897733890] [region_detector]: 颜色识别: G色 [HB] -> 河北，像素面积=7680，基座坐标=(-0.492, 0.105)
+[region_detector-1] [INFO] [1797862758.949096062] [region_detector]: 颜色识别: G色 [HB] -> 河北，像素面积=7680，基座坐标=(-0.492, 0.105)
+[region_detector-1] [INFO] [1797862759.981150913] [region_detector]: 颜色识别: G色 [HB] -> 河北，像素面积=7680，基座坐标=(-0.492, 0.105)
+[sorting_fsm-8] [INFO] [1797862761.255856126] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-8] [INFO] [1797862761.256505305] [sorting_fsm]: OK: pick_approach (attempt 1)
+[sorting_fsm-8] [INFO] [1797862761.256613124] [sorting_fsm]: [STATE] PICKING
+[sorting_fsm-8] [INFO] [1797862761.257516884] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-8] [INFO] [1797862762.634525219] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-8] [INFO] [1797862762.635401131] [sorting_fsm]: OK: pick (attempt 1)
+[sorting_fsm-8] [INFO] [1797862763.535619820] [sorting_fsm]: 夹爪 CLOSED
+[sorting_fsm-8] [INFO] [1797862763.535797341] [sorting_fsm]: 夹爪闭合，夹取保持 ATTACH -> parcel_hb_light
+[sorting_fsm-8] [INFO] [1797862763.835903254] [sorting_fsm]: [STATE] LIFTING
+[sorting_fsm-8] [INFO] [1797862763.837170088] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-8] [INFO] [1797862765.139631787] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-8] [INFO] [1797862765.139738142] [sorting_fsm]: OK: lift (attempt 1)
+[sorting_fsm-8] [INFO] [1797862765.939849624] [sorting_fsm]: [STATE] TRANSFER
+[sorting_fsm-8] [INFO] [1797862765.940821812] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-8] [INFO] [1797862767.924757782] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-8] [INFO] [1797862767.925363352] [sorting_fsm]: OK: transfer (attempt 1)
+[sorting_fsm-8] [INFO] [1797862767.925426476] [sorting_fsm]: [STATE] RELEASING
+[sorting_fsm-8] [INFO] [1797862767.926518688] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-8] [INFO] [1797862768.895124158] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-8] [INFO] [1797862768.896140288] [sorting_fsm]: OK: drop (attempt 1)
+[sorting_fsm-8] [INFO] [1797862769.596527887] [sorting_fsm]: 夹爪 OPEN
+[sorting_fsm-8] [INFO] [1797862769.896794911] [sorting_fsm]: 释放 DETACH -> parcel_hb_light
+[sorting_fsm-8] [INFO] [1797862770.198649291] [move_group_interface]: Plan and Execute request accepted
+[region_detector-1] [INFO] [1797862770.480005730] [region_detector]: 颜色识别: G色 [HB] -> 河北，像素面积=7680，基座坐标=(-0.568, 0.105)
+[weight_node-5] [INFO] [1797862770.562653630] [weight_hb_heavy]: [称重] parcel=parcel_hb_heavy link=parcel_hb_heavy z=0.630 mass=5.000 kg -> 重物
+[sorting_fsm-8] [INFO] [1797862771.113118282] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-8] [INFO] [1797862771.113879952] [sorting_fsm]: OK: lift_out (attempt 1)
+[sorting_fsm-8] [INFO] [1797862771.113926095] [sorting_fsm]: [STATE] RESET
+[sorting_fsm-8] [INFO] [1797862771.114557873] [move_group_interface]: Plan and Execute request accepted
+[region_detector-1] [INFO] [1797862771.544039712] [region_detector]: 颜色识别: G色 [HB] -> 河北，像素面积=7680，基座坐标=(-0.492, 0.105)
+[region_detector-1] [INFO] [1797862772.568912230] [region_detector]: 颜色识别: G色 [HB] -> 河北，像素面积=7680，基座坐标=(-0.492, 0.105)
+[region_detector-1] [INFO] [1797862773.613005162] [region_detector]: 颜色识别: G色 [HB] -> 河北，像素面积=7680，基座坐标=(-0.492, 0.105)
+[region_detector-1] [INFO] [1797862774.632631633] [region_detector]: 颜色识别: G色 [HB] -> 河北，像素面积=7680，基座坐标=(-0.492, 0.105)
+[sorting_fsm-8] [INFO] [1797862776.948282875] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-8] [INFO] [1797862776.949058679] [sorting_fsm]: ===== Parcel 4/6: parcel_hb_heavy =====
+[sorting_fsm-8] [INFO] [1797862776.949372031] [sorting_fsm]: [STATE] CONVEYING
+[sorting_fsm-8] [INFO] [1797862776.949385974] [sorting_fsm]: 主传送带: parcel_hb_heavy 已到达取件点 (x=-0.002, y=0.480, z=0.630)
+[sorting_fsm-8] [INFO] [1797862776.949397878] [sorting_fsm]: [STATE] WEIGHING
+[sorting_fsm-8] [INFO] [1797862776.949406313] [sorting_fsm]: 模拟称重: parcel=parcel_hb_heavy mass=5.00 kg -> 重物
+[sorting_fsm-8] [INFO] [1797862776.949411944] [sorting_fsm]: [STATE] IDENTIFYING
+[sorting_fsm-8] [INFO] [1797862777.149897992] [sorting_fsm]: 颜色识别: parcel=parcel_hb_heavy G色[HB] -> 河北，置信度=1.00，基座坐标=(-0.492, 0.105)
+[sorting_fsm-8] [INFO] [1797862777.149987866] [sorting_fsm]: 分拣判定: parcel=parcel_hb_heavy 颜色=G色(HB) -> 河北 | 称重=5.00 kg -> 重物 | 目标通道 x=0.535 m
+[sorting_fsm-8] [INFO] [1797862777.150005542] [sorting_fsm]: [STATE] PICK_APPROACH
+[sorting_fsm-8] [INFO] [1797862777.151236059] [move_group_interface]: Plan and Execute request accepted
+[region_detector-1] [INFO] [1797862777.236041702] [region_detector]: 颜色识别: G色 [HB] -> 河北，像素面积=7680，基座坐标=(-0.492, 0.105)
+[region_detector-1] [INFO] [1797862778.307735668] [region_detector]: 颜色识别: G色 [HB] -> 河北，像素面积=7680，基座坐标=(-0.492, 0.105)
+[region_detector-1] [INFO] [1797862779.360558324] [region_detector]: 颜色识别: G色 [HB] -> 河北，像素面积=7680，基座坐标=(-0.492, 0.105)
+[region_detector-1] [INFO] [1797862780.432785583] [region_detector]: 颜色识别: G色 [HB] -> 河北，像素面积=7680，基座坐标=(-0.492, 0.105)
+[sorting_fsm-8] [INFO] [1797862781.235066422] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-8] [INFO] [1797862781.235668721] [sorting_fsm]: OK: pick_approach (attempt 1)
+[sorting_fsm-8] [INFO] [1797862781.235828239] [sorting_fsm]: [STATE] PICKING
+[sorting_fsm-8] [INFO] [1797862781.236730716] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-8] [INFO] [1797862782.551039366] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-8] [INFO] [1797862782.551733931] [sorting_fsm]: OK: pick (attempt 1)
+[sorting_fsm-8] [INFO] [1797862783.451951329] [sorting_fsm]: 夹爪 CLOSED
+[sorting_fsm-8] [INFO] [1797862783.452098937] [sorting_fsm]: 夹爪闭合，夹取保持 ATTACH -> parcel_hb_heavy
+[sorting_fsm-8] [INFO] [1797862783.752269196] [sorting_fsm]: [STATE] LIFTING
+[sorting_fsm-8] [INFO] [1797862783.753558268] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-8] [INFO] [1797862785.060368357] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-8] [INFO] [1797862785.061114091] [sorting_fsm]: OK: lift (attempt 1)
+[sorting_fsm-8] [INFO] [1797862785.861252923] [sorting_fsm]: [STATE] TRANSFER
+[sorting_fsm-8] [INFO] [1797862785.862101103] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-8] [INFO] [1797862788.203662359] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-8] [INFO] [1797862788.204318800] [sorting_fsm]: OK: transfer (attempt 1)
+[sorting_fsm-8] [INFO] [1797862788.204390155] [sorting_fsm]: [STATE] RELEASING
+[sorting_fsm-8] [INFO] [1797862788.205563963] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-8] [INFO] [1797862789.129193591] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-8] [INFO] [1797862789.130427802] [sorting_fsm]: OK: drop (attempt 1)
+[sorting_fsm-8] [INFO] [1797862789.830812453] [sorting_fsm]: 夹爪 OPEN
+[sorting_fsm-8] [INFO] [1797862790.131113972] [sorting_fsm]: 释放 DETACH -> parcel_hb_heavy
+[sorting_fsm-8] [INFO] [1797862790.432081794] [move_group_interface]: Plan and Execute request accepted
+[region_detector-1] [INFO] [1797862790.733358354] [region_detector]: 颜色识别: B色 [HN] -> 河南，像素面积=7680，基座坐标=(-0.550, 0.105)
+[weight_node-6] [INFO] [1797862790.768467073] [weight_hn_light]: [称重] parcel=parcel_hn_light link=parcel_hn_light z=0.630 mass=1.000 kg -> 轻物
+[sorting_fsm-8] [INFO] [1797862791.293843672] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-8] [INFO] [1797862791.294934762] [sorting_fsm]: OK: lift_out (attempt 1)
+[sorting_fsm-8] [INFO] [1797862791.294994166] [sorting_fsm]: [STATE] RESET
+[sorting_fsm-8] [INFO] [1797862791.295815636] [move_group_interface]: Plan and Execute request accepted
+[region_detector-1] [INFO] [1797862791.752067111] [region_detector]: 颜色识别: B色 [HN] -> 河南，像素面积=7680，基座坐标=(-0.492, 0.105)
+[region_detector-1] [INFO] [1797862792.769814119] [region_detector]: 颜色识别: B色 [HN] -> 河南，像素面积=7680，基座坐标=(-0.492, 0.105)
+[region_detector-1] [INFO] [1797862793.808735296] [region_detector]: 颜色识别: B色 [HN] -> 河南，像素面积=7680，基座坐标=(-0.492, 0.105)
+[region_detector-1] [INFO] [1797862794.844906091] [region_detector]: 颜色识别: B色 [HN] -> 河南，像素面积=7680，基座坐标=(-0.492, 0.105)
+[region_detector-1] [INFO] [1797862795.911749457] [region_detector]: 颜色识别: B色 [HN] -> 河南，像素面积=7680，基座坐标=(-0.492, 0.105)
+[sorting_fsm-8] [INFO] [1797862796.538790157] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-8] [INFO] [1797862796.539722227] [sorting_fsm]: ===== Parcel 5/6: parcel_hn_light =====
+[sorting_fsm-8] [INFO] [1797862796.539791223] [sorting_fsm]: [STATE] CONVEYING
+[sorting_fsm-8] [INFO] [1797862796.539809817] [sorting_fsm]: 主传送带: parcel_hn_light 已到达取件点 (x=-0.002, y=0.480, z=0.630)
+[sorting_fsm-8] [INFO] [1797862796.539832724] [sorting_fsm]: [STATE] WEIGHING
+[sorting_fsm-8] [INFO] [1797862796.539849778] [sorting_fsm]: 模拟称重: parcel=parcel_hn_light mass=1.00 kg -> 轻物
+[sorting_fsm-8] [INFO] [1797862796.539866165] [sorting_fsm]: [STATE] IDENTIFYING
+[sorting_fsm-8] [INFO] [1797862796.690239554] [sorting_fsm]: 颜色识别: parcel=parcel_hn_light B色[HN] -> 河南，置信度=1.00，基座坐标=(-0.492, 0.105)
+[sorting_fsm-8] [INFO] [1797862796.690351311] [sorting_fsm]: 分拣判定: parcel=parcel_hn_light 颜色=B色(HN) -> 河南 | 称重=1.00 kg -> 轻物 | 目标通道 x=0.705 m
+[sorting_fsm-8] [INFO] [1797862796.690370422] [sorting_fsm]: [STATE] PICK_APPROACH
+[sorting_fsm-8] [INFO] [1797862796.691054878] [move_group_interface]: Plan and Execute request accepted
+[region_detector-1] [INFO] [1797862796.981582153] [region_detector]: 颜色识别: B色 [HN] -> 河南，像素面积=7680，基座坐标=(-0.492, 0.105)
+[region_detector-1] [INFO] [1797862798.025866012] [region_detector]: 颜色识别: B色 [HN] -> 河南，像素面积=7680，基座坐标=(-0.492, 0.105)
+[region_detector-1] [INFO] [1797862799.068097392] [region_detector]: 颜色识别: B色 [HN] -> 河南，像素面积=7680，基座坐标=(-0.492, 0.105)
+[sorting_fsm-8] [INFO] [1797862800.979993043] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-8] [INFO] [1797862800.980489390] [sorting_fsm]: OK: pick_approach (attempt 1)
+[sorting_fsm-8] [INFO] [1797862800.980547103] [sorting_fsm]: [STATE] PICKING
+[sorting_fsm-8] [INFO] [1797862800.981474178] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-8] [INFO] [1797862802.340222136] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-8] [INFO] [1797862802.341041051] [sorting_fsm]: OK: pick (attempt 1)
+[sorting_fsm-8] [INFO] [1797862803.241280874] [sorting_fsm]: 夹爪 CLOSED
+[sorting_fsm-8] [INFO] [1797862803.241427696] [sorting_fsm]: 夹爪闭合，夹取保持 ATTACH -> parcel_hn_light
+[sorting_fsm-8] [INFO] [1797862803.541610213] [sorting_fsm]: [STATE] LIFTING
+[sorting_fsm-8] [INFO] [1797862803.542595067] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-8] [INFO] [1797862804.981994520] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-8] [INFO] [1797862804.982264710] [sorting_fsm]: OK: lift (attempt 1)
+[sorting_fsm-8] [INFO] [1797862805.782400045] [sorting_fsm]: [STATE] TRANSFER
+[sorting_fsm-8] [INFO] [1797862805.783478193] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-8] [INFO] [1797862808.384808508] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-8] [INFO] [1797862808.385615412] [sorting_fsm]: OK: transfer (attempt 1)
+[sorting_fsm-8] [INFO] [1797862808.385707208] [sorting_fsm]: [STATE] RELEASING
+[sorting_fsm-8] [INFO] [1797862808.386954772] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-8] [INFO] [1797862810.807608811] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-8] [INFO] [1797862810.807703272] [sorting_fsm]: OK: drop (attempt 1)
+[sorting_fsm-8] [INFO] [1797862811.508041128] [sorting_fsm]: 夹爪 OPEN
+[sorting_fsm-8] [INFO] [1797862811.808277535] [sorting_fsm]: 释放 DETACH -> parcel_hn_light
+[sorting_fsm-8] [INFO] [1797862812.109471867] [move_group_interface]: Plan and Execute request accepted
+[region_detector-1] [INFO] [1797862812.347627509] [region_detector]: 颜色识别: B色 [HN] -> 河南，像素面积=4992，基座坐标=(-0.577, 0.105)
+[weight_node-7] [INFO] [1797862812.474934752] [weight_hn_heavy]: [称重] parcel=parcel_hn_heavy link=parcel_hn_heavy z=0.630 mass=5.000 kg -> 重物
+[sorting_fsm-8] [INFO] [1797862813.044243708] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-8] [INFO] [1797862813.044874879] [sorting_fsm]: OK: lift_out (attempt 1)
+[sorting_fsm-8] [INFO] [1797862813.044940391] [sorting_fsm]: [STATE] RESET
+[sorting_fsm-8] [INFO] [1797862813.046017779] [move_group_interface]: Plan and Execute request accepted
+[region_detector-1] [INFO] [1797862813.368603199] [region_detector]: 颜色识别: B色 [HN] -> 河南，像素面积=7584，基座坐标=(-0.493, 0.105)
+[region_detector-1] [INFO] [1797862814.415935917] [region_detector]: 颜色识别: B色 [HN] -> 河南，像素面积=7680，基座坐标=(-0.492, 0.105)
+[region_detector-1] [INFO] [1797862815.484787594] [region_detector]: 颜色识别: B色 [HN] -> 河南，像素面积=7680，基座坐标=(-0.492, 0.105)
+[region_detector-1] [INFO] [1797862816.496557791] [region_detector]: 颜色识别: B色 [HN] -> 河南，像素面积=7680，基座坐标=(-0.492, 0.105)
+[sorting_fsm-8] [INFO] [1797862817.319334557] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-8] [INFO] [1797862817.319650110] [sorting_fsm]: ===== Parcel 6/6: parcel_hn_heavy =====
+[sorting_fsm-8] [INFO] [1797862817.319730615] [sorting_fsm]: [STATE] CONVEYING
+[sorting_fsm-8] [INFO] [1797862817.319745318] [sorting_fsm]: 主传送带: parcel_hn_heavy 已到达取件点 (x=-0.002, y=0.480, z=0.630)
+[sorting_fsm-8] [INFO] [1797862817.319755361] [sorting_fsm]: [STATE] WEIGHING
+[sorting_fsm-8] [INFO] [1797862817.319764246] [sorting_fsm]: 模拟称重: parcel=parcel_hn_heavy mass=5.00 kg -> 重物
+[sorting_fsm-8] [INFO] [1797862817.319769498] [sorting_fsm]: [STATE] IDENTIFYING
+[region_detector-1] [INFO] [1797862817.521208161] [region_detector]: 颜色识别: B色 [HN] -> 河南，像素面积=7680，基座坐标=(-0.492, 0.105)
+[sorting_fsm-8] [INFO] [1797862817.570200239] [sorting_fsm]: 颜色识别: parcel=parcel_hn_heavy B色[HN] -> 河南，置信度=1.00，基座坐标=(-0.492, 0.105)
+[sorting_fsm-8] [INFO] [1797862817.570276194] [sorting_fsm]: 分拣判定: parcel=parcel_hn_heavy 颜色=B色(HN) -> 河南 | 称重=5.00 kg -> 重物 | 目标通道 x=0.875 m
+[sorting_fsm-8] [INFO] [1797862817.570292954] [sorting_fsm]: [STATE] PICK_APPROACH
+[sorting_fsm-8] [INFO] [1797862817.570988753] [move_group_interface]: Plan and Execute request accepted
+[region_detector-1] [INFO] [1797862818.551240217] [region_detector]: 颜色识别: B色 [HN] -> 河南，像素面积=7680，基座坐标=(-0.492, 0.105)
+[region_detector-1] [INFO] [1797862819.569871635] [region_detector]: 颜色识别: B色 [HN] -> 河南，像素面积=7680，基座坐标=(-0.492, 0.105)
+[region_detector-1] [INFO] [1797862820.575818132] [region_detector]: 颜色识别: B色 [HN] -> 河南，像素面积=7680，基座坐标=(-0.492, 0.105)
+[sorting_fsm-8] [INFO] [1797862821.016373115] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-8] [INFO] [1797862821.017319149] [sorting_fsm]: OK: pick_approach (attempt 1)
+[sorting_fsm-8] [INFO] [1797862821.017392210] [sorting_fsm]: [STATE] PICKING
+[sorting_fsm-8] [INFO] [1797862821.018828342] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-8] [INFO] [1797862822.503526271] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-8] [INFO] [1797862822.504368425] [sorting_fsm]: OK: pick (attempt 1)
+[sorting_fsm-8] [INFO] [1797862823.404573694] [sorting_fsm]: 夹爪 CLOSED
+[sorting_fsm-8] [INFO] [1797862823.404683283] [sorting_fsm]: 夹爪闭合，夹取保持 ATTACH -> parcel_hn_heavy
+[sorting_fsm-8] [INFO] [1797862823.704856981] [sorting_fsm]: [STATE] LIFTING
+[sorting_fsm-8] [INFO] [1797862823.705790758] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-8] [INFO] [1797862825.051398181] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-8] [INFO] [1797862825.052469117] [sorting_fsm]: OK: lift (attempt 1)
+[sorting_fsm-8] [INFO] [1797862825.852703348] [sorting_fsm]: [STATE] TRANSFER
+[sorting_fsm-8] [INFO] [1797862825.853791451] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-8] [INFO] [1797862828.739111309] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-8] [INFO] [1797862828.740256367] [sorting_fsm]: OK: transfer (attempt 1)
+[sorting_fsm-8] [INFO] [1797862828.740361102] [sorting_fsm]: [STATE] RELEASING
+[sorting_fsm-8] [INFO] [1797862828.741806503] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-8] [INFO] [1797862829.785808920] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-8] [INFO] [1797862829.786597146] [sorting_fsm]: OK: drop (attempt 1)
+[sorting_fsm-8] [INFO] [1797862830.487155254] [sorting_fsm]: 夹爪 OPEN
+[sorting_fsm-8] [INFO] [1797862830.787455816] [sorting_fsm]: 释放 DETACH -> parcel_hn_heavy
+[sorting_fsm-8] [INFO] [1797862831.089094547] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-8] [INFO] [1797862832.279302040] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-8] [INFO] [1797862832.279804889] [sorting_fsm]: OK: lift_out (attempt 1)
+[sorting_fsm-8] [INFO] [1797862832.279868107] [sorting_fsm]: [STATE] RESET
+[sorting_fsm-8] [INFO] [1797862832.281394341] [move_group_interface]: Plan and Execute request accepted
+[sorting_fsm-8] [INFO] [1797862835.400960711] [move_group_interface]: Plan and Execute request complete!
+[sorting_fsm-8] [INFO] [1797862835.401965166] [sorting_fsm]: [STATE] OUTFEED
+[sorting_fsm-8] [INFO] [1797862840.609570618] [sorting_fsm]: 地区传送带: 6 个包裹均已到达末端通道
+[sorting_fsm-8] [INFO] [1797862840.609641076] [sorting_fsm]: ========== 分拣结果汇总 ==========
+[sorting_fsm-8] [INFO] [1797862840.609646572] [sorting_fsm]: parcel_sd_light | 山东（R色 SD）| 1.0 kg | 轻物 | 通道x=0.025 | 最终位姿(0.025, 2.642, 0.630)
+[sorting_fsm-8] [INFO] [1797862840.609656509] [sorting_fsm]: parcel_sd_heavy | 山东（R色 SD）| 5.0 kg | 重物 | 通道x=0.195 | 最终位姿(0.195, 2.642, 0.630)
+[sorting_fsm-8] [INFO] [1797862840.609662414] [sorting_fsm]: parcel_hb_light | 河北（G色 HB）| 1.0 kg | 轻物 | 通道x=0.365 | 最终位姿(0.367, 2.642, 0.630)
+[sorting_fsm-8] [INFO] [1797862840.609667312] [sorting_fsm]: parcel_hb_heavy | 河北（G色 HB）| 5.0 kg | 重物 | 通道x=0.535 | 最终位姿(0.535, 2.642, 0.630)
+[sorting_fsm-8] [INFO] [1797862840.609672015] [sorting_fsm]: parcel_hn_light | 河南（B色 HN）| 1.0 kg | 轻物 | 通道x=0.705 | 最终位姿(0.707, 2.642, 0.630)
+[sorting_fsm-8] [INFO] [1797862840.609676892] [sorting_fsm]: parcel_hn_heavy | 河南（B色 HN）| 5.0 kg | 重物 | 通道x=0.875 | 最终位姿(0.875, 2.544, 0.630)
+[sorting_fsm-8] [INFO] [1797862840.609681590] [sorting_fsm]: 统计: 共 6 个包裹（1kg 轻物×3，5kg 重物×3，阈值 3kg）
+[sorting_fsm-8] [INFO] [1797862840.609694983] [sorting_fsm]: [STATE] COMPLETE
+[INFO] [sorting_fsm-8]: process has finished cleanly [pid 90212]

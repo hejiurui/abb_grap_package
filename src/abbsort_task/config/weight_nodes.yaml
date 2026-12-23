@@ -2,7 +2,6 @@ weight_sd_light:
   ros__parameters:
     parcel_frame: parcel_sd_light
     parcel_id: parcel_sd_light
-    region_id: 山东
     mass_kg: 1.0
     platform_x: 0.00
     platform_y: 0.48
@@ -16,7 +15,6 @@ weight_sd_heavy:
   ros__parameters:
     parcel_frame: parcel_sd_heavy
     parcel_id: parcel_sd_heavy
-    region_id: 山东
     mass_kg: 5.0
     platform_x: 0.00
     platform_y: 0.48
@@ -30,7 +28,6 @@ weight_hb_light:
   ros__parameters:
     parcel_frame: parcel_hb_light
     parcel_id: parcel_hb_light
-    region_id: 河北
     mass_kg: 1.0
     platform_x: 0.00
     platform_y: 0.48
@@ -44,7 +41,6 @@ weight_hb_heavy:
   ros__parameters:
     parcel_frame: parcel_hb_heavy
     parcel_id: parcel_hb_heavy
-    region_id: 河北
     mass_kg: 5.0
     platform_x: 0.00
     platform_y: 0.48
@@ -58,7 +54,6 @@ weight_hn_light:
   ros__parameters:
     parcel_frame: parcel_hn_light
     parcel_id: parcel_hn_light
-    region_id: 河南
     mass_kg: 1.0
     platform_x: 0.00
     platform_y: 0.48
@@ -72,7 +67,6 @@ weight_hn_heavy:
   ros__parameters:
     parcel_frame: parcel_hn_heavy
     parcel_id: parcel_hn_heavy
-    region_id: 河南
     mass_kg: 5.0
     platform_x: 0.00
     platform_y: 0.48

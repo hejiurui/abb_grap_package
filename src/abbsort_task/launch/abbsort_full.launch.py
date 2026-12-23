@@ -32,7 +32,7 @@ def generate_launch_description():
                     parameters=[{"entity_name": "parcel_sd", "speed": 0.10, "stop_x": 0.0,
                                  "conveyor_y": 0.48, "conveyor_z": 0.63}])
     weight = Node(package="abbsort_task", executable="weight_node", output="screen",
-                  parameters=[{"parcel_frame": "parcel_sd", "region_id": "山东",
+                  parameters=[{"parcel_frame": "parcel_sd",
                                "mass_kg": 0.15, "platform_x": -0.20, "platform_y": 0.84}])
     fsm = Node(package="abbsort_task", executable="sorting_fsm", output="screen",
                parameters=[os.path.join(task_share, "config", "sorting_layout.yaml"), moveit_config.to_dict()])

@@ -1,6 +1,8 @@
+#include <algorithm>
 #include <atomic>
 #include <chrono>
 #include <cmath>
+#include <cstdint>
 #include <map>
 #include <memory>
 #include <mutex>
@@ -15,6 +17,7 @@
 #include <trajectory_msgs/msg/joint_trajectory_point.hpp>
 #include <std_srvs/srv/trigger.hpp>
 #include <moveit/move_group_interface/move_group_interface.h>
+#include <abbsort_msgs/msg/detected_parcel.hpp>
 #include <abbsort_msgs/msg/weight_result.hpp>
 
 #include <ignition/msgs/pose_v.pb.h>
@@ -36,9 +39,21 @@ struct ParcelResult
 {
   std::string parcel;
   std::string region;
+  std::string code;
+  std::string color;
   std::string weight_class;
   double mass_kg{0.0};
   double lane_x{0.0};
+};
+
+struct RegionResult
+{
+  std::string region;
+  std::string code;
+  std::string color;
+  double x{0.0};
+  double y{0.0};
+  float confidence{0.0f};
 };
 
 class SortingFsm : public rclcpp::Node
@@ -71,6 +86,8 @@ public:
     declare_parameter<double>("gripper_close", 0.04);
     declare_parameter<double>("convey_timeout", 60.0);
     declare_parameter<double>("weight_timeout", 20.0);
+    declare_parameter<double>("region_timeout", 10.0);
+    declare_parameter<int>("region_confirm_count", 2);
     declare_parameter<double>("outfeed_timeout", 40.0);
     declare_parameter<double>("outfeed_y_min", 2.50);
     declare_parameter<double>("home_j2", -30.0);
@@ -89,6 +106,18 @@ public:
           msg->parcel_id.empty() ? msg->region_id : msg->parcel_id;
         weight_class_by_parcel_[key] = msg->weight_class;
         weight_mass_by_parcel_[key] = msg->mass_kg;
+      });
+    region_sub_ = create_subscription<abbsort_msgs::msg::DetectedParcel>(
+      "/sorting/region", 50,
+      [this](const abbsort_msgs::msg::DetectedParcel::SharedPtr msg) {
+        std::lock_guard<std::mutex> lock(mutex_);
+        ++region_seq_;
+        last_region_ = msg->region_id;
+        last_region_code_ = msg->code_id;
+        last_region_color_ = msg->color_id;
+        last_region_x_ = msg->position.x;
+        last_region_y_ = msg->position.y;
+        last_region_conf_ = msg->confidence;
       });
 
     gz_node_ = std::make_shared<ignition::transport::Node>();
@@ -202,14 +231,6 @@ private:
     return true;
   }
 
-  std::string regionForParcel(const std::string &_parcel) const
-  {
-    if (_parcel.find("_sd_") != std::string::npos) return "山东";
-    if (_parcel.find("_hb_") != std::string::npos) return "河北";
-    if (_parcel.find("_hn_") != std::string::npos) return "河南";
-    return "河北";
-  }
-
   std::string chuteXFor(const std::string &_region) const
   {
     if (_region == "山东") return "chute_x_sd";
@@ -221,7 +242,6 @@ private:
   bool executeParcelCycle(
     const std::string &_parcel, int _index, int _total)
   {
-    const std::string region = regionForParcel(_parcel);
     const double base_x = get_parameter("robot_base_x").as_double();
     const double base_y = get_parameter("robot_base_y").as_double();
     const double base_z = get_parameter("robot_base_z").as_double();
@@ -237,8 +257,8 @@ private:
     const double lane_offset = get_parameter("lane_offset").as_double();
 
     RCLCPP_INFO(
-      get_logger(), "===== Parcel %d/%d: %s (%s) =====",
-      _index, _total, _parcel.c_str(), region.c_str());
+      get_logger(), "===== Parcel %d/%d: %s =====",
+      _index, _total, _parcel.c_str());
 
     publishState("CONVEYING");
     if (!waitForParcelAtPick(_parcel, pick_x_world))
@@ -259,6 +279,15 @@ private:
       std::lock_guard<std::mutex> lock(mutex_);
       mass_kg = weight_mass_by_parcel_[_parcel];
     }
+
+    publishState("IDENTIFYING");
+    const RegionResult region_result = waitForRegion(_parcel);
+    if (region_result.region.empty())
+    {
+      return false;
+    }
+    const std::string & region = region_result.region;
+
     const bool heavy = weight_class == "重物";
     const double chute_x_world =
       get_parameter(chuteXFor(region)).as_double() +
@@ -266,9 +295,9 @@ private:
     const double chute_x = chute_x_world - base_x;
     RCLCPP_INFO(
       get_logger(),
-      "称重结果: parcel=%s region=%s class=%s mass=%.2f kg -> 目标通道 x=%.3f m",
-      _parcel.c_str(), region.c_str(), weight_class.c_str(), mass_kg,
-      chute_x_world);
+      "分拣判定: parcel=%s 颜色=%s色(%s) -> %s | 称重=%.2f kg -> %s | 目标通道 x=%.3f m",
+      _parcel.c_str(), region_result.color.c_str(), region_result.code.c_str(),
+      region.c_str(), mass_kg, weight_class.c_str(), chute_x_world);
 
     publishState("PICK_APPROACH");
     geometry_msgs::msg::Pose above = makeTopDownPose(pick_x, pick_y, approach_z);
@@ -328,7 +357,8 @@ private:
     }
 
     results_.push_back(ParcelResult{
-      _parcel, region, weight_class, mass_kg, chute_x_world});
+      _parcel, region, region_result.code, region_result.color,
+      weight_class, mass_kg, chute_x_world});
     return true;
   }
 
@@ -390,6 +420,73 @@ private:
     return "";
   }
 
+  RegionResult waitForRegion(const std::string &_parcel)
+  {
+    const auto timeout =
+      std::chrono::duration<double>(get_parameter("region_timeout").as_double());
+    const auto deadline = std::chrono::steady_clock::now() + timeout;
+    const int confirm_count =
+      std::max(1, static_cast<int>(get_parameter("region_confirm_count").as_int()));
+
+    uint64_t start_seq = 0;
+    {
+      std::lock_guard<std::mutex> lock(mutex_);
+      start_seq = region_seq_;
+    }
+
+    uint64_t last_seq = start_seq;
+    std::string candidate;
+    int count = 0;
+    while (rclcpp::ok() && std::chrono::steady_clock::now() < deadline)
+    {
+      RegionResult current;
+      uint64_t seq = 0;
+      {
+        std::lock_guard<std::mutex> lock(mutex_);
+        seq = region_seq_;
+        if (seq > start_seq && seq != last_seq)
+        {
+          current.region = last_region_;
+          current.code = last_region_code_;
+          current.color = last_region_color_;
+          current.x = last_region_x_;
+          current.y = last_region_y_;
+          current.confidence = last_region_conf_;
+        }
+      }
+      if (!current.region.empty())
+      {
+        last_seq = seq;
+        if (current.region == candidate)
+        {
+          ++count;
+        }
+        else
+        {
+          candidate = current.region;
+          count = 1;
+        }
+        if (count >= confirm_count)
+        {
+          RCLCPP_INFO(
+            get_logger(),
+            "颜色识别: parcel=%s %s色[%s] -> %s，置信度=%.2f，基座坐标=(%.3f, %.3f)",
+            _parcel.c_str(), current.color.c_str(), current.code.c_str(),
+            current.region.c_str(), current.confidence, current.x, current.y);
+          return current;
+        }
+      }
+      rclcpp::sleep_for(std::chrono::milliseconds(50));
+    }
+    RCLCPP_ERROR(
+      get_logger(),
+      "颜色识别超时: parcel=%s，未在 %.1f s 内获得稳定色标（已收到序号 %llu，起始序号 %llu）",
+      _parcel.c_str(), timeout.count(),
+      static_cast<unsigned long long>(last_seq),
+      static_cast<unsigned long long>(start_seq));
+    return RegionResult{};
+  }
+
   bool waitForOutfeed(const std::vector<std::string> &_order)
   {
     const auto timeout =
@@ -438,9 +535,10 @@ private:
       const bool has_pose = getPose(result.parcel, pose);
       RCLCPP_INFO(
         get_logger(),
-        "%s | %s | %.1f kg | %s | 通道x=%.3f | 最终位姿(%.3f, %.3f, %.3f)",
-        result.parcel.c_str(), result.region.c_str(), result.mass_kg,
-        result.weight_class.c_str(), result.lane_x,
+        "%s | %s（%s色 %s）| %.1f kg | %s | 通道x=%.3f | 最终位姿(%.3f, %.3f, %.3f)",
+        result.parcel.c_str(), result.region.c_str(), result.color.c_str(),
+        result.code.c_str(), result.mass_kg, result.weight_class.c_str(),
+        result.lane_x,
         has_pose ? pose.x : 0.0, has_pose ? pose.y : 0.0,
         has_pose ? pose.z : 0.0);
     }
@@ -554,11 +652,19 @@ private:
   std::mutex mutex_;
   std::map<std::string, std::string> weight_class_by_parcel_;
   std::map<std::string, double> weight_mass_by_parcel_;
+  uint64_t region_seq_{0};
+  std::string last_region_;
+  std::string last_region_code_;
+  std::string last_region_color_;
+  double last_region_x_{0.0};
+  double last_region_y_{0.0};
+  float last_region_conf_{0.0f};
   std::mutex pose_mutex_;
   std::map<std::string, Vec3> poses_;
   std::vector<ParcelResult> results_;
   rclcpp::Publisher<std_msgs::msg::String>::SharedPtr state_pub_;
   rclcpp::Subscription<abbsort_msgs::msg::WeightResult>::SharedPtr weight_sub_;
+  rclcpp::Subscription<abbsort_msgs::msg::DetectedParcel>::SharedPtr region_sub_;
   rclcpp::Service<std_srvs::srv::Trigger>::SharedPtr start_srv_;
   rclcpp::Publisher<trajectory_msgs::msg::JointTrajectory>::SharedPtr gripper_cmd_pub_;
   std::shared_ptr<ignition::transport::Node> gz_node_;

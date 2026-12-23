@@ -17,6 +17,9 @@
     <plugin filename="ignition-gazebo-physics-system" name="gz::sim::systems::Physics"/>
     <plugin filename="ignition-gazebo-user-commands-system" name="gz::sim::systems::UserCommands"/>
     <plugin filename="ignition-gazebo-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="ignition-gazebo-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre</render_engine>
+    </plugin>
 
     <!-- 物理传送带系统：力驱动主传送带/地区传送带、取件点队列停靠、夹取保持
          布局 v4（IRB 1200-7/0.70）：主带末端 x=0.10，机器人基座 (0.45, 0.33)，
@@ -170,13 +173,11 @@
         <pose>0.025 1.66 0.54 0 0 0</pose>
       </link>
       <link name="rail_left">
-        <collision name="collision"><geometry><box><size>0.03 1.27 0.06</size></box></geometry></collision>
         <visual name="visual"><geometry><box><size>0.03 1.27 0.14</size></box></geometry>
           <material><ambient>0.9 0.3 0.3 1</ambient><diffuse>0.9 0.3 0.3 1</diffuse></material></visual>
         <pose>-0.06 1.925 0.58 0 0 0</pose>
       </link>
       <link name="rail_right">
-        <collision name="collision"><geometry><box><size>0.03 1.27 0.06</size></box></geometry></collision>
         <visual name="visual"><geometry><box><size>0.03 1.27 0.14</size></box></geometry>
           <material><ambient>0.9 0.3 0.3 1</ambient><diffuse>0.9 0.3 0.3 1</diffuse></material></visual>
         <pose>0.28 1.925 0.58 0 0 0</pose>
@@ -228,13 +229,11 @@
         <pose>0.365 1.66 0.54 0 0 0</pose>
       </link>
       <link name="rail_left">
-        <collision name="collision"><geometry><box><size>0.03 1.27 0.06</size></box></geometry></collision>
         <visual name="visual"><geometry><box><size>0.03 1.27 0.14</size></box></geometry>
           <material><ambient>0.3 0.8 0.35 1</ambient><diffuse>0.3 0.8 0.35 1</diffuse></material></visual>
         <pose>0.28 1.925 0.58 0 0 0</pose>
       </link>
       <link name="rail_right">
-        <collision name="collision"><geometry><box><size>0.03 1.27 0.06</size></box></geometry></collision>
         <visual name="visual"><geometry><box><size>0.03 1.27 0.14</size></box></geometry>
           <material><ambient>0.3 0.8 0.35 1</ambient><diffuse>0.3 0.8 0.35 1</diffuse></material></visual>
         <pose>0.62 1.925 0.58 0 0 0</pose>
@@ -286,13 +285,11 @@
         <pose>0.705 1.66 0.54 0 0 0</pose>
       </link>
       <link name="rail_left">
-        <collision name="collision"><geometry><box><size>0.03 1.27 0.06</size></box></geometry></collision>
         <visual name="visual"><geometry><box><size>0.03 1.27 0.14</size></box></geometry>
           <material><ambient>0.3 0.4 0.85 1</ambient><diffuse>0.3 0.4 0.85 1</diffuse></material></visual>
         <pose>0.62 1.925 0.58 0 0 0</pose>
       </link>
       <link name="rail_right">
-        <collision name="collision"><geometry><box><size>0.03 1.27 0.06</size></box></geometry></collision>
         <visual name="visual"><geometry><box><size>0.03 1.27 0.14</size></box></geometry>
           <material><ambient>0.3 0.4 0.85 1</ambient><diffuse>0.3 0.4 0.85 1</diffuse></material></visual>
         <pose>0.96 1.925 0.58 0 0 0</pose>
@@ -326,7 +323,42 @@
         </collision>
         <visual name="body">
           <geometry><box><size>0.14 0.20 0.16</size></box></geometry>
-          <material><ambient>0.95 0.55 0.50 1</ambient><diffuse>0.95 0.55 0.50 1</diffuse></material>
+          <material><ambient>0.55 0.38 0.22 1</ambient><diffuse>0.62 0.44 0.26 1</diffuse><specular>0.05 0.05 0.05 1</specular></material>
+        </visual>
+        <visual name="tape">
+          <pose>0 0 0.081 0 0 0</pose>
+          <geometry><box><size>0.045 0.202 0.002</size></box></geometry>
+          <material><ambient>0.78 0.66 0.45 1</ambient><diffuse>0.80 0.68 0.46 1</diffuse></material>
+        </visual>
+        <visual name="shipping_label">
+          <pose>0.047 0.04 0.0816 0 0 0</pose>
+          <geometry><box><size>0.044 0.105 0.0015</size></box></geometry>
+          <material><ambient>0.92 0.92 0.90 1</ambient><diffuse>0.95 0.95 0.93 1</diffuse></material>
+        </visual>
+        <visual name="label_barcode_1">
+          <pose>0.033 0.04 0.0826 0 0 0</pose>
+          <geometry><box><size>0.004 0.075 0.001</size></box></geometry>
+          <material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material>
+        </visual>
+        <visual name="label_barcode_2">
+          <pose>0.043 0.04 0.0826 0 0 0</pose>
+          <geometry><box><size>0.006 0.075 0.001</size></box></geometry>
+          <material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material>
+        </visual>
+        <visual name="label_barcode_3">
+          <pose>0.055 0.04 0.0826 0 0 0</pose>
+          <geometry><box><size>0.004 0.075 0.001</size></box></geometry>
+          <material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material>
+        </visual>
+        <visual name="region_label_base">
+          <pose>-0.040 -0.045 0.0816 0 0 0</pose>
+          <geometry><box><size>0.060 0.070 0.0015</size></box></geometry>
+          <material><ambient>0.93 0.93 0.91 1</ambient><diffuse>0.95 0.95 0.93 1</diffuse></material>
+        </visual>
+        <visual name="region_color">
+          <pose>-0.040 -0.045 0.0826 0 0 0</pose>
+          <geometry><box><size>0.048 0.058 0.001</size></box></geometry>
+          <material><ambient>0.88 0.04 0.04 1</ambient><diffuse>0.92 0.05 0.05 1</diffuse></material>
         </visual>
       </link>
     </model>
@@ -345,7 +377,42 @@
         </collision>
         <visual name="body">
           <geometry><box><size>0.14 0.20 0.16</size></box></geometry>
-          <material><ambient>0.78 0.14 0.12 1</ambient><diffuse>0.78 0.14 0.12 1</diffuse></material>
+          <material><ambient>0.55 0.38 0.22 1</ambient><diffuse>0.62 0.44 0.26 1</diffuse><specular>0.05 0.05 0.05 1</specular></material>
+        </visual>
+        <visual name="tape">
+          <pose>0 0 0.081 0 0 0</pose>
+          <geometry><box><size>0.045 0.202 0.002</size></box></geometry>
+          <material><ambient>0.78 0.66 0.45 1</ambient><diffuse>0.80 0.68 0.46 1</diffuse></material>
+        </visual>
+        <visual name="shipping_label">
+          <pose>0.047 0.04 0.0816 0 0 0</pose>
+          <geometry><box><size>0.044 0.105 0.0015</size></box></geometry>
+          <material><ambient>0.92 0.92 0.90 1</ambient><diffuse>0.95 0.95 0.93 1</diffuse></material>
+        </visual>
+        <visual name="label_barcode_1">
+          <pose>0.033 0.04 0.0826 0 0 0</pose>
+          <geometry><box><size>0.004 0.075 0.001</size></box></geometry>
+          <material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material>
+        </visual>
+        <visual name="label_barcode_2">
+          <pose>0.043 0.04 0.0826 0 0 0</pose>
+          <geometry><box><size>0.006 0.075 0.001</size></box></geometry>
+          <material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material>
+        </visual>
+        <visual name="label_barcode_3">
+          <pose>0.055 0.04 0.0826 0 0 0</pose>
+          <geometry><box><size>0.004 0.075 0.001</size></box></geometry>
+          <material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material>
+        </visual>
+        <visual name="region_label_base">
+          <pose>-0.040 -0.045 0.0816 0 0 0</pose>
+          <geometry><box><size>0.060 0.070 0.0015</size></box></geometry>
+          <material><ambient>0.93 0.93 0.91 1</ambient><diffuse>0.95 0.95 0.93 1</diffuse></material>
+        </visual>
+        <visual name="region_color">
+          <pose>-0.040 -0.045 0.0826 0 0 0</pose>
+          <geometry><box><size>0.048 0.058 0.001</size></box></geometry>
+          <material><ambient>0.88 0.04 0.04 1</ambient><diffuse>0.92 0.05 0.05 1</diffuse></material>
         </visual>
       </link>
     </model>
@@ -364,7 +431,42 @@
         </collision>
         <visual name="body">
           <geometry><box><size>0.14 0.20 0.16</size></box></geometry>
-          <material><ambient>0.55 0.90 0.55 1</ambient><diffuse>0.55 0.90 0.55 1</diffuse></material>
+          <material><ambient>0.55 0.38 0.22 1</ambient><diffuse>0.62 0.44 0.26 1</diffuse><specular>0.05 0.05 0.05 1</specular></material>
+        </visual>
+        <visual name="tape">
+          <pose>0 0 0.081 0 0 0</pose>
+          <geometry><box><size>0.045 0.202 0.002</size></box></geometry>
+          <material><ambient>0.78 0.66 0.45 1</ambient><diffuse>0.80 0.68 0.46 1</diffuse></material>
+        </visual>
+        <visual name="shipping_label">
+          <pose>0.047 0.04 0.0816 0 0 0</pose>
+          <geometry><box><size>0.044 0.105 0.0015</size></box></geometry>
+          <material><ambient>0.92 0.92 0.90 1</ambient><diffuse>0.95 0.95 0.93 1</diffuse></material>
+        </visual>
+        <visual name="label_barcode_1">
+          <pose>0.033 0.04 0.0826 0 0 0</pose>
+          <geometry><box><size>0.004 0.075 0.001</size></box></geometry>
+          <material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material>
+        </visual>
+        <visual name="label_barcode_2">
+          <pose>0.043 0.04 0.0826 0 0 0</pose>
+          <geometry><box><size>0.006 0.075 0.001</size></box></geometry>
+          <material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material>
+        </visual>
+        <visual name="label_barcode_3">
+          <pose>0.055 0.04 0.0826 0 0 0</pose>
+          <geometry><box><size>0.004 0.075 0.001</size></box></geometry>
+          <material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material>
+        </visual>
+        <visual name="region_label_base">
+          <pose>-0.040 -0.045 0.0816 0 0 0</pose>
+          <geometry><box><size>0.060 0.070 0.0015</size></box></geometry>
+          <material><ambient>0.93 0.93 0.91 1</ambient><diffuse>0.95 0.95 0.93 1</diffuse></material>
+        </visual>
+        <visual name="region_color">
+          <pose>-0.040 -0.045 0.0826 0 0 0</pose>
+          <geometry><box><size>0.048 0.058 0.001</size></box></geometry>
+          <material><ambient>0.03 0.55 0.10 1</ambient><diffuse>0.04 0.70 0.14 1</diffuse></material>
         </visual>
       </link>
     </model>
@@ -383,7 +485,42 @@
         </collision>
         <visual name="body">
           <geometry><box><size>0.14 0.20 0.16</size></box></geometry>
-          <material><ambient>0.12 0.55 0.16 1</ambient><diffuse>0.12 0.55 0.16 1</diffuse></material>
+          <material><ambient>0.55 0.38 0.22 1</ambient><diffuse>0.62 0.44 0.26 1</diffuse><specular>0.05 0.05 0.05 1</specular></material>
+        </visual>
+        <visual name="tape">
+          <pose>0 0 0.081 0 0 0</pose>
+          <geometry><box><size>0.045 0.202 0.002</size></box></geometry>
+          <material><ambient>0.78 0.66 0.45 1</ambient><diffuse>0.80 0.68 0.46 1</diffuse></material>
+        </visual>
+        <visual name="shipping_label">
+          <pose>0.047 0.04 0.0816 0 0 0</pose>
+          <geometry><box><size>0.044 0.105 0.0015</size></box></geometry>
+          <material><ambient>0.92 0.92 0.90 1</ambient><diffuse>0.95 0.95 0.93 1</diffuse></material>
+        </visual>
+        <visual name="label_barcode_1">
+          <pose>0.033 0.04 0.0826 0 0 0</pose>
+          <geometry><box><size>0.004 0.075 0.001</size></box></geometry>
+          <material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material>
+        </visual>
+        <visual name="label_barcode_2">
+          <pose>0.043 0.04 0.0826 0 0 0</pose>
+          <geometry><box><size>0.006 0.075 0.001</size></box></geometry>
+          <material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material>
+        </visual>
+        <visual name="label_barcode_3">
+          <pose>0.055 0.04 0.0826 0 0 0</pose>
+          <geometry><box><size>0.004 0.075 0.001</size></box></geometry>
+          <material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material>
+        </visual>
+        <visual name="region_label_base">
+          <pose>-0.040 -0.045 0.0816 0 0 0</pose>
+          <geometry><box><size>0.060 0.070 0.0015</size></box></geometry>
+          <material><ambient>0.93 0.93 0.91 1</ambient><diffuse>0.95 0.95 0.93 1</diffuse></material>
+        </visual>
+        <visual name="region_color">
+          <pose>-0.040 -0.045 0.0826 0 0 0</pose>
+          <geometry><box><size>0.048 0.058 0.001</size></box></geometry>
+          <material><ambient>0.03 0.55 0.10 1</ambient><diffuse>0.04 0.70 0.14 1</diffuse></material>
         </visual>
       </link>
     </model>
@@ -402,7 +539,42 @@
         </collision>
         <visual name="body">
           <geometry><box><size>0.14 0.20 0.16</size></box></geometry>
-          <material><ambient>0.55 0.65 0.95 1</ambient><diffuse>0.55 0.65 0.95 1</diffuse></material>
+          <material><ambient>0.55 0.38 0.22 1</ambient><diffuse>0.62 0.44 0.26 1</diffuse><specular>0.05 0.05 0.05 1</specular></material>
+        </visual>
+        <visual name="tape">
+          <pose>0 0 0.081 0 0 0</pose>
+          <geometry><box><size>0.045 0.202 0.002</size></box></geometry>
+          <material><ambient>0.78 0.66 0.45 1</ambient><diffuse>0.80 0.68 0.46 1</diffuse></material>
+        </visual>
+        <visual name="shipping_label">
+          <pose>0.047 0.04 0.0816 0 0 0</pose>
+          <geometry><box><size>0.044 0.105 0.0015</size></box></geometry>
+          <material><ambient>0.92 0.92 0.90 1</ambient><diffuse>0.95 0.95 0.93 1</diffuse></material>
+        </visual>
+        <visual name="label_barcode_1">
+          <pose>0.033 0.04 0.0826 0 0 0</pose>
+          <geometry><box><size>0.004 0.075 0.001</size></box></geometry>
+          <material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material>
+        </visual>
+        <visual name="label_barcode_2">
+          <pose>0.043 0.04 0.0826 0 0 0</pose>
+          <geometry><box><size>0.006 0.075 0.001</size></box></geometry>
+          <material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material>
+        </visual>
+        <visual name="label_barcode_3">
+          <pose>0.055 0.04 0.0826 0 0 0</pose>
+          <geometry><box><size>0.004 0.075 0.001</size></box></geometry>
+          <material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material>
+        </visual>
+        <visual name="region_label_base">
+          <pose>-0.040 -0.045 0.0816 0 0 0</pose>
+          <geometry><box><size>0.060 0.070 0.0015</size></box></geometry>
+          <material><ambient>0.93 0.93 0.91 1</ambient><diffuse>0.95 0.95 0.93 1</diffuse></material>
+        </visual>
+        <visual name="region_color">
+          <pose>-0.040 -0.045 0.0826 0 0 0</pose>
+          <geometry><box><size>0.048 0.058 0.001</size></box></geometry>
+          <material><ambient>0.04 0.15 0.70 1</ambient><diffuse>0.05 0.20 0.90 1</diffuse></material>
         </visual>
       </link>
     </model>
@@ -421,8 +593,62 @@
         </collision>
         <visual name="body">
           <geometry><box><size>0.14 0.20 0.16</size></box></geometry>
-          <material><ambient>0.14 0.22 0.70 1</ambient><diffuse>0.14 0.22 0.70 1</diffuse></material>
+          <material><ambient>0.55 0.38 0.22 1</ambient><diffuse>0.62 0.44 0.26 1</diffuse><specular>0.05 0.05 0.05 1</specular></material>
         </visual>
+        <visual name="tape">
+          <pose>0 0 0.081 0 0 0</pose>
+          <geometry><box><size>0.045 0.202 0.002</size></box></geometry>
+          <material><ambient>0.78 0.66 0.45 1</ambient><diffuse>0.80 0.68 0.46 1</diffuse></material>
+        </visual>
+        <visual name="shipping_label">
+          <pose>0.047 0.04 0.0816 0 0 0</pose>
+          <geometry><box><size>0.044 0.105 0.0015</size></box></geometry>
+          <material><ambient>0.92 0.92 0.90 1</ambient><diffuse>0.95 0.95 0.93 1</diffuse></material>
+        </visual>
+        <visual name="label_barcode_1">
+          <pose>0.033 0.04 0.0826 0 0 0</pose>
+          <geometry><box><size>0.004 0.075 0.001</size></box></geometry>
+          <material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material>
+        </visual>
+        <visual name="label_barcode_2">
+          <pose>0.043 0.04 0.0826 0 0 0</pose>
+          <geometry><box><size>0.006 0.075 0.001</size></box></geometry>
+          <material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material>
+        </visual>
+        <visual name="label_barcode_3">
+          <pose>0.055 0.04 0.0826 0 0 0</pose>
+          <geometry><box><size>0.004 0.075 0.001</size></box></geometry>
+          <material><ambient>0.06 0.06 0.06 1</ambient><diffuse>0.06 0.06 0.06 1</diffuse></material>
+        </visual>
+        <visual name="region_label_base">
+          <pose>-0.040 -0.045 0.0816 0 0 0</pose>
+          <geometry><box><size>0.060 0.070 0.0015</size></box></geometry>
+          <material><ambient>0.93 0.93 0.91 1</ambient><diffuse>0.95 0.95 0.93 1</diffuse></material>
+        </visual>
+        <visual name="region_color">
+          <pose>-0.040 -0.045 0.0826 0 0 0</pose>
+          <geometry><box><size>0.048 0.058 0.001</size></box></geometry>
+          <material><ambient>0.04 0.15 0.70 1</ambient><diffuse>0.05 0.20 0.90 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- 俯视相机：位于取件点正上方，向下拍摄包裹顶部地区色标；Ogre1 渲染适配 WSLg -->
+    <model name="overhead_camera">
+      <static>true</static>
+      <pose>0.00 0.48 1.30 0 1.5708 0</pose>
+      <link name="camera_link">
+        <sensor name="camera" type="camera">
+          <camera>
+            <horizontal_fov>0.6283</horizontal_fov>
+            <image><width>640</width><height>480</height><format>R8G8B8</format></image>
+            <clip><near>0.05</near><far>10</far></clip>
+          </camera>
+          <always_on>1</always_on>
+          <update_rate>10</update_rate>
+          <visualize>false</visualize>
+          <topic>/camera/image_raw</topic>
+        </sensor>
       </link>
     </model>
 

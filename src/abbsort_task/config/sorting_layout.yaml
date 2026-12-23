@@ -33,6 +33,8 @@ sorting_fsm:
 
     convey_timeout: 60.0
     weight_timeout: 20.0
+    region_timeout: 10.0
+    region_confirm_count: 2
     outfeed_timeout: 40.0
     outfeed_y_min: 2.54
     heavy_threshold_kg: 3.0

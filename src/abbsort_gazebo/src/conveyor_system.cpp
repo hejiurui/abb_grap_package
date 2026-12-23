@@ -445,9 +445,12 @@ private:
       const double xErr = laneX - item.x;
       if (std::fabs(xErr) > 0.006)
       {
-        const double vxTarget = std::clamp(1.5 * xErr, -0.04, 0.04);
-        const double ax = std::clamp(
-          (vxTarget - item.vx) / servoTau_, -3.0, 3.0);
+        const double vxTarget = std::clamp(1.5 * xErr, -0.08, 0.08);
+        const double aDes = std::clamp(
+          (vxTarget - item.vx) / servoTau_, -maxAccel_, maxAccel_);
+        const double aFF = std::copysign(frictionAccel_, xErr);
+        const double maxTotal = maxAccel_ + frictionAccel_;
+        const double ax = std::clamp(aDes + aFF, -maxTotal, maxTotal);
         gz::sim::Link(item.info.linkEntity).AddWorldForce(
           _ecm, gz::math::Vector3d(ax * item.info.mass, 0.0, 0.0));
       }

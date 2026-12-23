@@ -15,7 +15,6 @@ public:
   {
     declare_parameter<std::string>("parcel_frame", "parcel_sd");
     declare_parameter<std::string>("parcel_id", "");
-    declare_parameter<std::string>("region_id", "山东");
     declare_parameter<double>("mass_kg", 1.0);
     declare_parameter<double>("platform_x", -0.40);
     declare_parameter<double>("platform_y", 0.48);
@@ -30,7 +29,6 @@ public:
     if (parcel_id_.empty()) {
       parcel_id_ = parcel_link_;
     }
-    region_id_ = get_parameter("region_id").as_string();
     mass_kg_ = get_parameter("mass_kg").as_double();
 
     weight_pub_ = create_publisher<abbsort_msgs::msg::WeightResult>("/sorting/weight", 10);
@@ -39,8 +37,8 @@ public:
       [this](const tf2_msgs::msg::TFMessage::SharedPtr msg) {onPose(msg);});
 
     RCLCPP_INFO(
-      get_logger(), "weight_node started: id=%s frame=%s region=%s mass=%.3f kg",
-      parcel_id_.c_str(), parcel_link_.c_str(), region_id_.c_str(), mass_kg_);
+      get_logger(), "weight_node started: id=%s frame=%s mass=%.3f kg",
+      parcel_id_.c_str(), parcel_link_.c_str(), mass_kg_);
   }
 
 private:
@@ -87,15 +85,14 @@ private:
     abbsort_msgs::msg::WeightResult out;
     out.header.stamp = now();
     out.parcel_id = parcel_id_;
-    out.region_id = region_id_;
+    out.region_id = "";
     out.weight_class = cls;
     out.mass_kg = static_cast<float>(mass_kg_);
     weight_pub_->publish(out);
     if (announce) {
       RCLCPP_INFO(
-        get_logger(), "[%s] parcel=%s link=%s z=%.3f mass=%.3f kg -> %s",
-        region_id_.c_str(), parcel_id_.c_str(), parcel_link_.c_str(),
-        z, mass_kg_, cls.c_str());
+        get_logger(), "[称重] parcel=%s link=%s z=%.3f mass=%.3f kg -> %s",
+        parcel_id_.c_str(), parcel_link_.c_str(), z, mass_kg_, cls.c_str());
     }
   }
 
@@ -106,7 +103,6 @@ private:
 
   std::string parcel_link_;
   std::string parcel_id_;
-  std::string region_id_;
   double mass_kg_{0.15};
   int stable_count_{0};
   bool published_{false};

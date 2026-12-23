@@ -1,8 +1,11 @@
+#include <algorithm>
+#include <chrono>
+#include <cmath>
+#include <map>
 #include <memory>
 #include <string>
-#include <map>
-#include <cmath>
-#include <algorithm>
+#include <utility>
+#include <vector>
 
 #include <rclcpp/rclcpp.hpp>
 #include <sensor_msgs/msg/image.hpp>
@@ -24,12 +27,16 @@ public:
   RegionDetector()
   : Node("region_detector")
   {
-    plane_z_ = declare_parameter<double>("plane_z", 0.63);
+    plane_z_ = declare_parameter<double>("plane_z", 0.263);
     min_area_ = declare_parameter<double>("min_area", 80.0);
     image_topic_ = declare_parameter<std::string>("image_topic", "/camera/image_raw");
     camera_info_topic_ = declare_parameter<std::string>("camera_info_topic", "/camera/camera_info");
     optical_frame_ = declare_parameter<std::string>("optical_frame", "camera_link_optical");
     base_frame_ = declare_parameter<std::string>("base_frame", "base_link");
+    pick_x_ = declare_parameter<double>("pick_x", -0.45);
+    pick_y_ = declare_parameter<double>("pick_y", 0.15);
+    pick_radius_x_ = declare_parameter<double>("pick_radius_x", 0.13);
+    pick_radius_y_ = declare_parameter<double>("pick_radius_y", 0.15);
 
     color_to_region_ = {
       {"R", {"SD", "\xe5\xb1\xb1\xe4\xb8\x9c"}},
@@ -37,9 +44,10 @@ public:
       {"B", {"HN", "\xe6\xb2\xb3\xe5\x8d\x97"}},
     };
     color_ranges_ = {
-      {"R", {cv::Scalar(0, 80, 60), cv::Scalar(12, 255, 255)}},
-      {"G", {cv::Scalar(35, 60, 60), cv::Scalar(85, 255, 255)}},
-      {"B", {cv::Scalar(95, 80, 60), cv::Scalar(130, 255, 255)}},
+      {"R", {{cv::Scalar(0, 120, 100), cv::Scalar(8, 255, 255)},
+             {cv::Scalar(172, 120, 100), cv::Scalar(179, 255, 255)}}},
+      {"G", {{cv::Scalar(45, 100, 80), cv::Scalar(80, 255, 255)}}},
+      {"B", {{cv::Scalar(95, 100, 80), cv::Scalar(130, 255, 255)}}},
     };
 
     parcel_pub_ = create_publisher<abbsort_msgs::msg::DetectedParcel>("/sorting/region", 10);
@@ -58,7 +66,10 @@ public:
       image_topic_, 10,
       std::bind(&RegionDetector::imageCallback, this, std::placeholders::_1));
 
-    RCLCPP_INFO(get_logger(), "Region Detector started (plane_z=%.3f)", plane_z_);
+    RCLCPP_INFO(
+      get_logger(),
+      "Region Detector started (plane_z=%.3f, pick=(%.2f, %.2f), roi=%.2fx%.2f)",
+      plane_z_, pick_x_, pick_y_, pick_radius_x_, pick_radius_y_);
   }
 
 private:
@@ -105,8 +116,12 @@ private:
     if (!tf_ok) return;
     for (const auto & [color_id, region_pair] : color_to_region_) {
       const auto & [code, region] = region_pair;
-      cv::Mat mask;
-      cv::inRange(hsv, color_ranges_[color_id].first, color_ranges_[color_id].second, mask);
+      cv::Mat mask = cv::Mat::zeros(hsv.size(), CV_8UC1);
+      for (const auto & range : color_ranges_[color_id]) {
+        cv::Mat partial;
+        cv::inRange(hsv, range.first, range.second, partial);
+        cv::bitwise_or(mask, partial, mask);
+      }
       cv::erode(mask, mask, cv::Mat(), cv::Point(-1, -1), 2);
       cv::dilate(mask, mask, cv::Mat(), cv::Point(-1, -1), 2);
       std::vector<std::vector<cv::Point>> contours;
@@ -119,6 +134,11 @@ private:
         const double v = box.y + box.height / 2.0;
         tf2::Vector3 pt_base;
         if (!pixelToBase(u, v, t, pt_base)) continue;
+        if (std::abs(pt_base.x() - pick_x_) > pick_radius_x_ ||
+            std::abs(pt_base.y() - pick_y_) > pick_radius_y_)
+        {
+          continue;
+        }
         abbsort_msgs::msg::DetectedParcel out;
         out.header.stamp = msg->header.stamp;
         out.header.frame_id = base_frame_;
@@ -128,18 +148,31 @@ private:
         out.position.x = pt_base.x();
         out.position.y = pt_base.y();
         out.position.z = pt_base.z();
-        out.confidence = static_cast<float>(std::min(1.0, area / 1000.0));
+        out.confidence = static_cast<float>(std::min(1.0, area / 3000.0));
         parcel_pub_->publish(out);
-        RCLCPP_INFO(get_logger(), "%s [%s] at (%.3f, %.3f, %.3f) area=%.0f", region.c_str(), code.c_str(), out.position.x, out.position.y, out.position.z, area);
+        const auto now = std::chrono::steady_clock::now();
+        if (code != last_log_code_ ||
+            std::chrono::duration<double>(now - last_log_time_).count() > 1.0)
+        {
+          RCLCPP_INFO(
+            get_logger(), "颜色识别: %s色 [%s] -> %s，像素面积=%.0f，基座坐标=(%.3f, %.3f)",
+            color_id.c_str(), code.c_str(), region.c_str(), area,
+            out.position.x, out.position.y);
+          last_log_code_ = code;
+          last_log_time_ = now;
+        }
       }
     }
   }
 
   double fx_{585.0}, fy_{588.0}, cx_{320.0}, cy_{160.0};
   double plane_z_, min_area_;
+  double pick_x_{0.0}, pick_y_{0.0}, pick_radius_x_{0.13}, pick_radius_y_{0.15};
   std::string image_topic_, camera_info_topic_, optical_frame_, base_frame_;
   std::map<std::string, std::pair<std::string, std::string>> color_to_region_;
-  std::map<std::string, std::pair<cv::Scalar, cv::Scalar>> color_ranges_;
+  std::map<std::string, std::vector<std::pair<cv::Scalar, cv::Scalar>>> color_ranges_;
+  std::string last_log_code_;
+  std::chrono::steady_clock::time_point last_log_time_{};
   rclcpp::Subscription<sensor_msgs::msg::Image>::SharedPtr image_sub_;
   rclcpp::Subscription<sensor_msgs::msg::CameraInfo>::SharedPtr camera_info_sub_;
   rclcpp::Publisher<abbsort_msgs::msg::DetectedParcel>::SharedPtr parcel_pub_;
